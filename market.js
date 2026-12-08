@@ -305,7 +305,6 @@ function renderFarms() {
   if (homeResults) {
     homeResults.hidden = !activeSearch;
     $('shop-ideas').hidden = activeSearch;
-    if ($('home-cheapest')) $('home-cheapest').hidden = activeSearch;
   }
   if (!directoryReady || (homeResults && !activeSearch)) return;
   renderSuggestions(query, category, county);
@@ -469,12 +468,12 @@ async function loadMarketSnapshot() {
   return {...snapshot, records};
 }
 
-async function showHomeCheapest() {
+async function showNorthCheapest() {
   const status = $('cheapest-status');
   try {
     const {tradeDate, records} = await loadMarketSnapshot();
     const current = tradeDate === taipeiDay;
-    $('cheapest-title').textContent = current ? '今日國產蔬果最低批發價' : '最近交易日國產蔬果最低批發價';
+    $('cheapest-title').textContent = current ? '北農｜今日國產蔬果最低批發價' : '北農｜最近交易日國產蔬果最低批發價';
     const date = tradeDate.replaceAll('-', '/');
     const gap = (Date.parse(taipeiDay) - Date.parse(tradeDate)) / 86400000;
     status.textContent = sentenceLines('北農第二市場｜交易日 ' + date + '。' +
@@ -590,7 +589,7 @@ if ($('filters')) {
 }
 if ($('filters') || $('picks')) loadFarms();
 if ($('home-vegetable-period') || $('vegetable-weekly-content') || $('quotes')) loadWeeklyReports();
-if ($('cheapest-status')) showHomeCheapest();
+if ($('cheapest-status')) showNorthCheapest();
 
 const sourceReturn = $('source-return');
 if (sourceReturn) {

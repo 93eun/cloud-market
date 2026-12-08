@@ -219,3 +219,18 @@ footer { border-top: 1px solid var(--line); padding: .85rem 0; color: var(--mute
 .cheapest-items .price { margin-top: .15rem; font-size: .875rem; }
 @media (max-width: 820px) { .cheapest-groups { grid-template-columns: 1fr; } }
 @media (max-width: 360px) { .cheapest-items { grid-template-columns: 1fr; } }
+
+/* Regional wholesale price page */
+.regional-prices { margin: 1.25rem 0 1.8rem; }
+.regional-prices h2 { color: var(--green-dark); }
+.regional-table-wrap { margin: .65rem 0; }
+.regional-table { width: 100%; border-collapse: collapse; background: var(--surface); }
+.regional-table th, .regional-table td { padding: .55rem .5rem; border-bottom: 1px solid var(--line); }
+.regional-table th { background: var(--green-wash); text-align: left; }
+.regional-table :is(th, td):not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.regional-table td:first-child { overflow-wrap: anywhere; }
+#regional-more { margin: .25rem 0 .6rem; }
+#north-cheapest { margin-bottom: 1.8rem; }
+@media (max-width: 450px) {
+  .regional-table th, .regional-table td { padding: .45rem .35rem; font-size: .88rem; }
+}

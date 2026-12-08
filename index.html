@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="台灣小農購買指南，依節氣找當季蔬果、參考批發行情，直接前往小農的購買管道。">
+<meta name="description" content="依產地和當季食材找台灣小農，直接到店家網站或賣場選購。">
 <meta name="theme-color" content="#f8f5ed">
 <title>雲端菜市場</title>
 <link rel="stylesheet" href="market.css?v=20">
-<script defer src="market.js?v=23"></script>
+<script defer src="market.js?v=24"></script>
 </head>
 <body>
 <aside class="safety-banner" aria-label="防詐提醒">
@@ -17,14 +17,14 @@
 <main class="home">
   <section class="hero" aria-labelledby="home-title">
     <div class="hero-copy">
-      <h1 id="home-title">今天想買什麼？</h1>
-      <p>輸入想買的食材、店家名稱，或選擇產地縣市，再到店家頁面確認供貨和配送。</p>
+      <h1 id="home-title">直接跟台灣小農買</h1>
+      <p>用食材、店名或產地找小農。找到喜歡的店家，就直接到店家的賣場或聯絡管道詢購。</p>
       <form class="site-search" id="filters" action="farms.html" method="get" role="search">
         <label class="visually-hidden" for="search">搜尋品項或店家</label>
         <input id="search" type="search" name="q" placeholder="例如：高麗菜、柳丁、雲林">
         <label class="visually-hidden" for="county">產地縣市</label>
         <select id="county" name="county"><option value="">全部縣市</option></select>
-        <button type="submit" class="primary">找店家</button>
+        <button type="submit" class="primary">找小農</button>
       </form>
       <div class="browse-links" id="directory" tabindex="-1" aria-label="依類別逛小農">
         <a href="farms.html?category=蔬菜">逛蔬菜</a>
@@ -46,17 +46,10 @@
     <button id="more" type="button" hidden>顯示更多店家</button>
   </section>
 
-  <section id="home-cheapest" class="home-cheapest" aria-labelledby="cheapest-title">
-    <h2 id="cheapest-title">國產蔬果最低批發價</h2>
-    <p class="meta sentence-lines" id="cheapest-status" role="status">正在讀取北農第二市場行情。</p>
-    <div class="cheapest-groups" id="cheapest-groups"></div>
-    <p class="meta"><a href="https://www.tapmc.com.tw/Pages/Trans/Price1">北農第二市場單日交易行情</a></p>
-  </section>
-
   <section id="shop-ideas" class="ideas" aria-labelledby="ideas-title">
     <div class="ideas-copy">
-      <h2 id="ideas-title">不知道要買什麼？</h2>
-      <p>先看當季食材，再用市場週報比較價格趨勢。</p>
+      <h2 id="ideas-title">跟著當季找小農</h2>
+      <p>從當季蔬果出發，看看哪些小農有在賣。</p>
       <a id="season" class="text-link" href="season.html">看當季推薦與週報</a>
       <div class="weekly-links" aria-label="週報">
         <a id="home-vegetable-period" href="season.html#vegetable-weekly">蔬菜週報</a>
@@ -65,6 +58,7 @@
     </div>
     <div id="home-picks" class="home-picks" aria-label="從當季品項找店家"></div>
   </section>
+  <p id="home-cheapest" class="meta"><a href="prices.html#north-cheapest">國產蔬果批發行情已移到行情專頁</a></p>
 </main>
 <footer>
   <section class="disclaimer" id="disclaimer" aria-labelledby="disclaimer-title">

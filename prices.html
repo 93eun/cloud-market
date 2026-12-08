@@ -5,17 +5,50 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="台灣小農購買指南，依節氣找當季蔬果、參考批發行情，直接前往小農的購買管道。">
 <meta name="theme-color" content="#f8f5ed">
-<title>蔬果行情｜雲端菜市場</title>
-<link rel="stylesheet" href="market.css?v=19">
-<script defer src="market.js?v=23"></script>
+<title>北中南批發行情｜雲端菜市場</title>
+<link rel="stylesheet" href="market.css?v=21">
+<script defer src="market.js?v=24"></script>
+<script defer src="regional-prices.js?v=1"></script>
 </head>
 <body>
 <aside class="safety-banner" aria-label="防詐提醒">
   <p><strong>防詐提醒</strong>　下單前先確認店家身分和網址。 請勿提供驗證碼，也不要依指示操作 ATM 或匯款給不明帳戶。 遇到可疑情況，請撥 <a href="tel:165">165 反詐騙專線</a>。 <a class="disclaimer-link" href="#disclaimer">免責聲明</a></p>
 </aside>
-<header><nav aria-label="市場導覽"><a class="brand" href="index.html">雲端菜市場</a><div class="nav-links"><a href="index.html">首頁</a><a href="farms.html?from=price-search">找小農</a><a href="season.html?from=price-search">當季與週報</a><a href="prices.html" aria-current="page">批發行情</a></div></nav><div class="intro"><h1>蔬果行情</h1><p>查看蔬果週報推薦品項的國產批發行情。</p><form class="site-search" id="price-search" action="farms.html" method="get" role="search" tabindex="-1"><input type="hidden" name="from" value="price-search"><input type="search" name="q" aria-label="搜尋蔬果或店家" placeholder="搜尋蔬果或店家"><button type="submit">搜尋</button></form></div></header>
+<header><nav aria-label="市場導覽"><a class="brand" href="index.html">雲端菜市場</a><div class="nav-links"><a href="index.html">首頁</a><a href="farms.html?from=price-search">找小農</a><a href="season.html?from=price-search">當季與週報</a><a href="prices.html" aria-current="page">批發行情</a></div></nav><div class="intro"><h1>北中南批發行情</h1><p>選市場查最近交易日的蔬果批發均價。各市場的交易日期可能不同。</p></div></header>
 <main>
-<section id="prices">
+<section id="regional-prices" class="regional-prices" aria-labelledby="regional-title">
+  <h2 id="regional-title">各市場單日行情</h2>
+  <form id="regional-filters" class="filters regional-filters" role="search">
+    <div><label for="regional-query">搜尋品項</label><input type="search" id="regional-query" placeholder="例如：高麗菜、柳丁"></div>
+    <div><label for="regional-market">批發市場</label><select id="regional-market">
+      <option value="104">北部｜北農第二市場</option>
+      <option value="400">中部｜台中果菜市場</option>
+      <option value="648">中部｜西螺果菜市場</option>
+      <option value="800">南部｜高雄果菜市場</option>
+    </select></div>
+    <div><label for="regional-category">類別</label><select id="regional-category"><option value="">蔬菜與水果</option><option value="蔬菜">蔬菜</option><option value="水果">水果</option></select></div>
+  </form>
+  <p id="regional-status" class="meta" role="status">正在載入行情。</p>
+  <div class="regional-table-wrap">
+    <table class="regional-table" id="regional-table" hidden>
+      <thead><tr><th scope="col">品項</th><th scope="col">均價（元／公斤）</th><th scope="col">成交量（公斤）</th></tr></thead>
+      <tbody id="regional-rows"></tbody>
+    </table>
+  </div>
+  <button id="regional-more" type="button" hidden>顯示更多品項</button>
+  <p class="meta">僅列有交易的公斤計價品項，排除標示進口的品項。資料為批發價，不是店家售價。</p>
+  <p class="meta">資料來源：<a href="https://www.tapmc.com.tw/Pages/Trans/Price1">北農單日交易行情</a>、<a href="https://data.moa.gov.tw/open_detail.aspx?id=037">農業部農產品交易行情</a>。</p>
+</section>
+
+  <section id="north-cheapest" class="home-cheapest" aria-labelledby="cheapest-title">
+    <h2 id="cheapest-title">北農國產蔬果最低批發價</h2>
+    <p class="meta sentence-lines" id="cheapest-status" role="status">正在讀取北農第二市場行情。</p>
+    <div class="cheapest-groups" id="cheapest-groups"></div>
+    <p class="meta"><a href="https://www.tapmc.com.tw/Pages/Trans/Price1">北農第二市場單日交易行情</a></p>
+  </section>
+
+<section id="prices" aria-labelledby="weekly-price-title">
+  <h2 id="weekly-price-title">週報推薦品項｜北農參考價</h2>
   <p class="section-note muted">品項跟隨週報的「優先看」和「價格較穩」。<br>
     交易均價取自北農「第二市場／全場交易行情」。<br>
     依北農品項代碼排除進口與未能分類品項。</p>
