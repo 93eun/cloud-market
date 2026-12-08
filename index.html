@@ -7,7 +7,8 @@
 <meta name="theme-color" content="#f8f5ed">
 <title>雲端市場</title>
 <link rel="stylesheet" href="market.css?v=23">
-<script defer src="market.js?v=26"></script>
+<script defer src="market.js?v=28"></script>
+<link rel="stylesheet" href="shopping-guide.css?v=2">
 </head>
 <body>
 <aside class="safety-banner" aria-label="防詐提醒">
@@ -30,7 +31,11 @@
         <select id="county" name="county"><option value="">全部縣市</option></select>
         <button type="submit" class="primary">找線上店家</button>
       </form>
-      <p class="meta"><a href="farms.html">看全部小農與店家</a></p>
+      <div class="hero-jump" aria-label="快速前往">
+        <a class="guide-action guide-solid" href="#shopping-guide">看本週採買參考 <span aria-hidden="true">↓</span></a>
+        <a class="guide-action guide-outline" href="#home-cheapest">查批發行情</a>
+        <a class="hero-directory" href="farms.html">看全部小農與店家</a>
+      </div>
     </div>
   </section>
 
@@ -44,6 +49,24 @@
     <div class="grid farm-grid" id="farms"></div>
     <button id="more" type="button" hidden>顯示更多店家</button>
   </section>
+
+  <section id="shopping-guide" class="shopping-guide" tabindex="-1" aria-labelledby="shopping-guide-title">
+  <div class="guide-header">
+    <div>
+      <span class="guide-kicker">行情與店家整理</span>
+      <h2 id="shopping-guide-title">本週採買參考</h2>
+      <p id="guide-week" class="guide-week" role="status">正在讀取本期週報。</p>
+      <p id="guide-source" class="guide-week" hidden></p>
+    </div>
+    <a class="guide-action guide-outline" href="season.html#vegetable-weekly">看完整週報 <span aria-hidden="true">↗</span></a>
+  </div>
+  <div id="guide-county-wrap" class="guide-county" hidden>
+    <label for="guide-county">想找哪個產地的店家？</label>
+    <select id="guide-county"><option value="">所有縣市</option></select>
+  </div>
+  <div id="guide-cards"></div>
+  <p class="guide-footnote">來自蔬果週報的市場預測，僅供參考。批發均價不是店家售價；供貨、宅配與自取請向店家確認。</p>
+</section>
 
   <section id="home-cheapest" class="price-guide" aria-labelledby="price-guide-title">
     <h2 id="price-guide-title">想先查大概價格？</h2>
@@ -90,6 +113,13 @@
   </section>
 </main>
 <footer>
+  <template id="guide-support-template">
+    <aside class="guide-support" aria-label="支持雲端市場維護">
+      <div><strong>支持雲端市場</strong><p>雲端市場免費使用。如果店家名錄有幫到你，也歡迎自願支持網站維護。</p></div>
+      <button class="guide-action guide-solid" type="button" disabled>支持本站維護</button>
+    </aside>
+  </template>
+
   <section class="disclaimer" id="disclaimer" aria-labelledby="disclaimer-title">
     <h2 id="disclaimer-title">關於本站與免責聲明</h2>
     <p>雲端市場由 <a href="https://www.threads.com/@_93.eun">Threads @_93.eun</a> 個人整理，僅供個人選購參考。<br>

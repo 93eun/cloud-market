@@ -255,14 +255,114 @@ function showPriceCards(reports) {
   return cards;
 }
 
+let guideReports = null;
+
+function prepareGuideCounties() {
+  const select = $('guide-county');
+  if (!select) return;
+  const options = new Map(farms.filter(farm => farm.countyKey && acceptsOnlineOrders(farm))
+    .map(farm => [farm.countyKey, farm['產地縣市'].trim().replace(/台/g, '臺')]));
+  select.append(...[...options].sort(([, a], [, b]) => byStroke.compare(a, b))
+    .map(([key, label]) => new Option(label, key)));
+  $('guide-county-wrap').hidden = !options.size;
+  select.addEventListener('change', paintShoppingGuide);
+}
+
+function paintShoppingGuide() {
+  const container = $('guide-cards');
+  if (!container || !guideReports) return;
+  const status = $('guide-week');
+  const credit = $('guide-source');
+  credit.hidden = true;
+  credit.replaceChildren();
+  const active = reportSections.flatMap(section => {
+    const report = guideReports[section.key];
+    return report?.start <= taipeiDay && taipeiDay <= report.end ? [{section, report}] : [];
+  });
+  if (!active.length) {
+    $('guide-county-wrap').hidden = true;
+    status.textContent = '目前沒有有效的本週清單。可看完整週報的日期，或到批發行情查最近交易。';
+    container.replaceChildren();
+    return;
+  }
+  $('guide-county-wrap').hidden = $('guide-county').options.length < 2;
+  status.textContent = active.map(({section, report}) => section.label + '週報 ' + reportPeriod(report)).join('、') +
+    (active.length === 1 ? '。本期僅列有適用週報的類型。' : '。');
+  const sources = [...new Map(active.map(({report}) => [report.source?.url, report.source])).values()].filter(Boolean);
+  for (const source of sources) {
+    const link = safeLink(source.account + '〈' + source.title + '〉', source.url);
+    if (!link) continue;
+    credit.append(document.createTextNode(credit.hidden ? '行情摘要參考：' : '、'), link);
+    credit.hidden = false;
+  }
+  const county = $('guide-county').value;
+  const origin = location.pathname.endsWith('/season.html') ? 'guide-season' : 'guide-home';
+  const buildCard = (item, section, compare) => {
+    const card = element('article', '', 'guide-card');
+    const q = item.farmQuery || item.name;
+    card.append(element('h4', item.name, 'guide-food'));
+    card.append(element('p', section.label + (item.note ? '｜' + item.note : ''), 'guide-note'));
+    if (item.guideTip) card.append(element('p', item.guideTip, 'guide-tip'));
+
+    const actions = element('div', '', 'guide-card-actions');
+    const prices = element('a', '查行情', 'guide-action guide-outline');
+    prices.href = 'prices.html?' + new URLSearchParams({q, from: origin}) + '#regional-prices';
+    prices.setAttribute('aria-label', '查' + item.name + '批發價');
+    actions.append(prices);
+    if (!compare && directoryReady) {
+      const key = searchKey(q);
+      const vendors = farms.filter(farm => (!county || farm.countyKey === county) &&
+        itemsForQuery(farm, key).length && acceptsOnlineOrders(farm));
+      if (vendors.length) {
+        const shops = element('a', '看收錄店家（' + vendors.length + '）', 'guide-shop-link');
+        shops.setAttribute('aria-label', '看' + item.name + '收錄的線上店家（' + vendors.length + ' 家）');
+        shops.href = 'farms.html?' + new URLSearchParams({q, ...(county ? {county} : {}), online: '1', from: origin});
+        actions.append(shops);
+      } else {
+        card.append(element('p', county ? '此產地暫無線上店家' : '名錄暫無線上店家', 'guide-vendors'));
+      }
+    }
+    card.append(actions);
+    return card;
+  };
+
+  const rowsFor = (key, limit, backup = '') => {
+    const list = [];
+    for (const group of [key, backup].filter(Boolean)) for (const {section, report} of active) {
+      for (const item of report.groups?.[group]?.items || []) {
+        if (item?.name && !list.some(row => row.item.name === item.name)) list.push({item, section});
+      }
+    }
+    return list.slice(0, limit);
+  };
+  const nodes = [];
+  for (const [label, group, count, backup] of [
+    ['本週可留意', 'priority', 3, 'steady'],
+    ['價格先比較', 'compare', 2, ''],
+  ]) {
+    const rows = rowsFor(group, count, backup);
+    if (!rows.length) continue;
+    const isWait = group === 'compare';
+    const heading = element('h3', label, 'guide-group-title' + (isWait ? ' guide-wait-title' : ''));
+    const cards = element('div', '', 'guide-cards' + (isWait ? ' guide-wait' : ''));
+    for (const {item, section} of rows) cards.append(buildCard(item, section, isWait));
+    nodes.push(heading, cards);
+  }
+  if (!nodes.length) status.textContent = '本期週報暫無採買清單。';
+  container.replaceChildren(...nodes);
+}
+
 async function loadWeeklyReports() {
   try {
     const response = await fetch('weekly-reports.json', {cache: 'no-cache'});
     if (!response.ok) throw new Error('週報讀取失敗');
     const reports = await response.json();
     for (const section of reportSections) renderWeeklyReport(section, reports[section.key]);
+    guideReports = reports;
+    paintShoppingGuide();
     if ($('quotes')) loadPrices(showPriceCards(reports));
   } catch {
+    if ($('guide-week')) $('guide-week').textContent = '暫時無法載入本週清單，可先查批發行情。';
     if ($('quote-status')) $('quote-status').textContent = '暫時無法載入週報推薦品項。';
     for (const {content} of reportSections) {
       if ($(content)) $(content).textContent = '暫時無法載入週報。';
@@ -461,6 +561,8 @@ async function loadFarms() {
       list.append(...labels.map(productButton));
     }
     directoryReady = true;
+    prepareGuideCounties();
+    paintShoppingGuide();
     if ($('filters')) renderFarms();
     showSeasonalPicks();
   } catch {
@@ -620,6 +722,8 @@ if ($('cheapest-status')) showNorthCheapest();
 const sourceReturn = $('source-return');
 if (sourceReturn) {
   const origins = new Map([
+    ['guide-home', ['index.html#shopping-guide', '回到本週採買參考']],
+    ['guide-season', ['season.html#shopping-guide', '回到本週採買參考']],
     ['home-picks', ['index.html#shop-ideas', '回到首頁食材推薦']],
     ['vegetable-weekly', ['season.html#vegetable-weekly', '回到蔬菜週報']],
     ['fruit-weekly', ['season.html#weekly', '回到水果週報']],

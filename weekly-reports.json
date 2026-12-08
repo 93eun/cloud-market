@@ -13,6 +13,7 @@
         "items": [
           {
             "name": "秋葵",
+            "guideTip": "汆燙後拌醬油或胡麻醬，冷吃也方便。",
             "farmQuery": "秋葵",
             "note": "中南部",
             "quoteCodes": [
@@ -21,6 +22,7 @@
           },
           {
             "name": "綠櫛瓜",
+            "guideTip": "切厚片乾煎，適合搭雞肉或烘蛋。",
             "farmQuery": "櫛瓜",
             "note": "中南部",
             "quoteNames": [
@@ -31,6 +33,7 @@
           },
           {
             "name": "芋頭",
+            "guideTip": "可切塊煮湯，買多可以分裝冷凍。",
             "quoteCodes": [
               "SJ2",
               "SJ3",
@@ -72,10 +75,11 @@
       "compare": {
         "items": [
           {
-            "name": "紅蘿蔔"
+            "name": "紅蘿蔔", "guideTip": "燉菜不一定要加紅蘿蔔，也可以換成南瓜。"
           },
           {
             "name": "空心菜",
+            "guideTip": "如果只是想炒青菜，可以先比較地瓜葉。",
             "note": "西螺特別貴"
           },
           {

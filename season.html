@@ -6,8 +6,9 @@
 <meta name="description" content="台灣小農購買指南，依節氣找當季蔬果、參考批發行情，直接前往小農的購買管道。">
 <meta name="theme-color" content="#f8f5ed">
 <title>當季推薦｜雲端市場</title>
-<link rel="stylesheet" href="market.css?v=19">
-<script defer src="market.js?v=21"></script>
+<link rel="stylesheet" href="market.css?v=23">
+<script defer src="market.js?v=28"></script>
+<link rel="stylesheet" href="shopping-guide.css?v=2">
 </head>
 <body>
 <aside class="safety-banner" aria-label="防詐提醒">
@@ -16,6 +17,23 @@
 <header><nav aria-label="市場導覽"><a class="brand" href="index.html">雲端市場</a><div class="nav-links"><a href="index.html">首頁</a><a href="farms.html?from=season-search">找小農</a><a href="season.html" aria-current="page">當季與週報</a><a href="prices.html?from=season-search">批發行情</a></div></nav><div class="intro"><h1>當季推薦</h1><p>看節氣、當季蔬果與每期週報。</p>
 <div class="weekly-links" aria-label="跳到週報"><a href="#vegetable-weekly">蔬菜週報</a><a href="#weekly">水果週報</a></div><form class="site-search" id="season-search" action="farms.html" method="get" role="search" tabindex="-1"><input type="hidden" name="from" value="season-search"><input type="search" name="q" aria-label="搜尋蔬果或店家" placeholder="搜尋蔬果或店家"><button type="submit">搜尋</button></form></div></header>
 <main>
+<section id="shopping-guide" class="shopping-guide" tabindex="-1" aria-labelledby="shopping-guide-title">
+  <div class="guide-header">
+    <div>
+      <span class="guide-kicker">行情與店家整理</span>
+      <h2 id="shopping-guide-title">本週採買參考</h2>
+      <p id="guide-week" class="guide-week" role="status">正在讀取本期週報。</p>
+      <p id="guide-source" class="guide-week" hidden></p>
+    </div>
+    <a class="guide-action guide-outline" href="#vegetable-weekly">看完整週報 <span aria-hidden="true">↗</span></a>
+  </div>
+  <div id="guide-county-wrap" class="guide-county" hidden>
+    <label for="guide-county">想找哪個產地的店家？</label>
+    <select id="guide-county"><option value="">所有縣市</option></select>
+  </div>
+  <div id="guide-cards"></div>
+  <p class="guide-footnote">來自蔬果週報的市場預測，僅供參考。批發均價不是店家售價；供貨、宅配與自取請向店家確認。</p>
+</section>
 <div class="weekly-grid">
   <section class="weekly weekly-brief" id="vegetable-weekly" tabindex="-1" aria-labelledby="vegetable-weekly-title">
     <h2 id="vegetable-weekly-title">蔬菜週報 <span class="meta" id="vegetable-period"></span></h2>
@@ -47,6 +65,13 @@
 </div>
 </main>
 <footer>
+  <template id="guide-support-template">
+    <aside class="guide-support" aria-label="支持雲端市場維護">
+      <div><strong>支持雲端市場</strong><p>雲端市場免費使用。如果店家名錄有幫到你，也歡迎自願支持網站維護。</p></div>
+      <button class="guide-action guide-solid" type="button" disabled>支持本站維護</button>
+    </aside>
+  </template>
+
   <section class="disclaimer" id="disclaimer" aria-labelledby="disclaimer-title">
     <h2 id="disclaimer-title">關於本站與免責聲明</h2>
     <p>雲端市場由 <a href="https://www.threads.com/@_93.eun">Threads @_93.eun</a> 個人整理，僅供個人選購參考。<br>
