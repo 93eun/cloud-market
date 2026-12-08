@@ -50,10 +50,25 @@
     <p>選一個你想參考的地區，再輸入蔬果名稱。行情是批發市場的交易均價，與店家售價不同。</p>
     <form action="prices.html" method="get" class="price-guide-form" aria-label="查區域批發行情">
       <div><label for="guide-market">參考哪個地區？</label><select id="guide-market" name="market">
-        <option value="104">北部｜北農第二市場</option>
-        <option value="400">中部｜台中果菜市場</option>
-        <option value="648">中部｜西螺果菜市場</option>
-        <option value="800">南部｜高雄果菜市場</option>
+        <optgroup label="北部">
+          <option value="104">北農第二市場</option>
+          <option value="109">北農第一市場</option>
+          <option value="241">三重果菜市場</option>
+          <option value="220">板橋果菜市場</option>
+          <option value="338">桃農綜合批發市場</option>
+        </optgroup>
+        <optgroup label="中部">
+          <option value="400">台中果菜市場</option>
+          <option value="648">西螺果菜市場</option>
+        </optgroup>
+        <optgroup label="南部">
+          <option value="800">高雄果菜市場</option>
+        </optgroup>
+        <optgroup label="東部（含宜蘭）">
+          <option value="260">宜蘭市果菜市場</option>
+          <option value="950">花蓮市果菜市場</option>
+          <option value="930">台東市果菜市場</option>
+        </optgroup>
       </select></div>
       <div><label for="guide-query">想查的蔬果</label><input id="guide-query" type="search" name="q" placeholder="例如：高麗菜、柳丁"></div>
       <button type="submit">查參考行情</button>

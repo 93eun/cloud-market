@@ -13,8 +13,8 @@
   const shopLink = $('regional-shop-link');
   let shopTimer, shopData;
   let shopGeneration = 0;
-  const names = {'104': '北農第二市場', '400': '台中果菜市場', '648': '西螺果菜市場', '800': '高雄果菜市場'};
-  const keys = {'400': '台中市', '648': '西螺鎮', '800': '高雄市'};
+  const names = {'104': '北農第二市場', '109': '北農第一市場', '241': '三重果菜市場', '220': '板橋果菜市場', '338': '桃農綜合批發市場', '400': '台中果菜市場', '648': '西螺果菜市場', '800': '高雄果菜市場', '260': '宜蘭市果菜市場', '950': '花蓮市果菜市場', '930': '台東市果菜市場'};
+  const keys = {'109': '台北一', '241': '三重區', '220': '板橋區', '338': '桃農', '400': '台中市', '648': '西螺鎮', '800': '高雄市', '260': '宜蘭市', '950': '花蓮市', '930': '台東市'};
   const kind = {N04: '蔬菜', N05: '水果'};
   const source = 'https://data.moa.gov.tw/Service/OpenData/FromM/FarmTransData.aspx';
   const countFormat = new Intl.NumberFormat('zh-TW', {maximumFractionDigits: 0});

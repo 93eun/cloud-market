@@ -5,26 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="台灣小農購買指南，依節氣找當季蔬果、參考批發行情，直接前往小農的購買管道。">
 <meta name="theme-color" content="#f8f5ed">
-<title>北中南批發行情｜雲端市場</title>
-<link rel="stylesheet" href="market.css?v=21">
-<script defer src="market.js?v=25"></script>
-<script defer src="regional-prices.js?v=2"></script>
+<title>各地批發行情｜雲端市場</title>
+<link rel="stylesheet" href="market.css?v=23">
+<script defer src="market.js?v=26"></script>
+<script defer src="regional-prices.js?v=3"></script>
 </head>
 <body>
 <aside class="safety-banner" aria-label="防詐提醒">
   <p><strong>防詐提醒</strong>　下單前先確認店家身分和網址。 請勿提供驗證碼，也不要依指示操作 ATM 或匯款給不明帳戶。 遇到可疑情況，請撥 <a href="tel:165">165 反詐騙專線</a>。 <a class="disclaimer-link" href="#disclaimer">免責聲明</a></p>
 </aside>
-<header><nav aria-label="市場導覽"><a class="brand" href="index.html">雲端市場</a><div class="nav-links"><a href="index.html">首頁</a><a href="farms.html?from=price-search">找小農</a><a href="season.html?from=price-search">當季與週報</a><a href="prices.html" aria-current="page">批發行情</a></div></nav><div class="intro"><h1>北中南批發行情</h1><p>選市場查最近交易日的蔬果批發均價。各市場的交易日期可能不同。</p></div></header>
+<header><nav aria-label="市場導覽"><a class="brand" href="index.html">雲端市場</a><div class="nav-links"><a href="index.html">首頁</a><a href="farms.html?from=price-search">找小農</a><a href="season.html?from=price-search">當季與週報</a><a href="prices.html" aria-current="page">批發行情</a></div></nav><div class="intro"><h1>各地批發行情</h1><p>選市場查最近交易日的蔬果批發均價。各市場的交易日期和當日品項可能不同，請以表格上方的日期為準。</p></div></header>
 <main>
 <section id="regional-prices" class="regional-prices" aria-labelledby="regional-title">
   <h2 id="regional-title">各市場單日行情</h2>
   <form id="regional-filters" class="filters regional-filters" role="search">
     <div><label for="regional-query">搜尋品項</label><input type="search" id="regional-query" placeholder="例如：高麗菜、柳丁"></div>
     <div><label for="regional-market">批發市場</label><select id="regional-market">
-      <option value="104">北部｜北農第二市場</option>
-      <option value="400">中部｜台中果菜市場</option>
-      <option value="648">中部｜西螺果菜市場</option>
-      <option value="800">南部｜高雄果菜市場</option>
+      <optgroup label="北部">
+        <option value="104">北農第二市場</option>
+        <option value="109">北農第一市場</option>
+        <option value="241">三重果菜市場</option>
+        <option value="220">板橋果菜市場</option>
+        <option value="338">桃農綜合批發市場</option>
+      </optgroup>
+      <optgroup label="中部">
+        <option value="400">台中果菜市場</option>
+        <option value="648">西螺果菜市場</option>
+      </optgroup>
+      <optgroup label="南部">
+        <option value="800">高雄果菜市場</option>
+      </optgroup>
+      <optgroup label="東部（含宜蘭）">
+        <option value="260">宜蘭市果菜市場</option>
+        <option value="950">花蓮市果菜市場</option>
+        <option value="930">台東市果菜市場</option>
+      </optgroup>
     </select></div>
     <div><label for="regional-category">類別</label><select id="regional-category"><option value="">蔬菜與水果</option><option value="蔬菜">蔬菜</option><option value="水果">水果</option></select></div>
   </form>
