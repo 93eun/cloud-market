@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#f8f5ed">
 <title>北中南批發行情｜雲端市場</title>
 <link rel="stylesheet" href="market.css?v=21">
-<script defer src="market.js?v=24"></script>
-<script defer src="regional-prices.js?v=1"></script>
+<script defer src="market.js?v=25"></script>
+<script defer src="regional-prices.js?v=2"></script>
 </head>
 <body>
 <aside class="safety-banner" aria-label="防詐提醒">
@@ -29,6 +29,7 @@
     <div><label for="regional-category">類別</label><select id="regional-category"><option value="">蔬菜與水果</option><option value="蔬菜">蔬菜</option><option value="水果">水果</option></select></div>
   </form>
   <p id="regional-status" class="meta" role="status">正在載入行情。</p>
+  <p id="regional-shop" hidden><a class="text-link" id="regional-shop-link" href="farms.html"></a></p>
   <div class="regional-table-wrap">
     <table class="regional-table" id="regional-table" hidden>
       <thead><tr><th scope="col">品項</th><th scope="col">均價（元／公斤）</th><th scope="col">成交量（公斤）</th></tr></thead>

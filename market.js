@@ -280,11 +280,15 @@ function browseLabels(items) {
   return [...labels.values()].sort((a, b) => a.localeCompare(b, 'zh-TW'));
 }
 
-function renderSuggestions(query, category, county) {
+function acceptsOnlineOrders(farm) {
+  return Boolean(channels.has(farm['購買管道']) && safeLink('線上詢購', farm['傳送門']));
+}
+
+function renderSuggestions(query, category, county, onlineOnly) {
   const suggestions = $('product-suggestions');
   if (!suggestions) return;
   const products = browseLabels(farms
-    .filter((farm) => (!category || farm.categories.includes(category)) && (!county || farm.countyKey === county))
+    .filter((farm) => (!category || farm.categories.includes(category)) && (!county || farm.countyKey === county) && (!onlineOnly || acceptsOnlineOrders(farm)))
     .flatMap((farm) => query ? itemsForQuery(farm, query) : farm.items));
   const common = ['高麗菜', '小黃瓜', '地瓜', '芭樂', '柳丁', '草莓'];
   const matches = query ? products.filter((name) => searchKey(name) !== query) : common.filter((name) => products.includes(name));
@@ -307,9 +311,17 @@ function renderFarms() {
     $('shop-ideas').hidden = activeSearch;
   }
   if (!directoryReady || (homeResults && !activeSearch)) return;
-  renderSuggestions(query, category, county);
+  const onlineOnly = Boolean(homeResults || $('online')?.checked);
+  if ($('all-farm-results')) {
+    const params = new URLSearchParams();
+    if ($('search').value.trim()) params.set('q', $('search').value.trim());
+    if (county) params.set('county', county);
+    $('all-farm-results').href = 'farms.html?' + params;
+  }
+  renderSuggestions(query, category, county, onlineOnly);
   const results = farms.flatMap((farm) => {
-    if ((category && !farm.categories.includes(category)) || (county && farm.countyKey !== county)) return [];
+    if ((category && !farm.categories.includes(category)) || (county && farm.countyKey !== county) ||
+        (onlineOnly && !acceptsOnlineOrders(farm))) return [];
     const items = itemsForQuery(farm, query);
     const brandMatch = farm.brandKey.includes(query);
     const categoryMatch = farm.categories.some((value) => searchKey(value) === query);
@@ -319,7 +331,7 @@ function renderFarms() {
   });
   if (query) results.sort((a, b) => a.rank - b.rank);
   $('count').textContent = results.length ? '找到 ' + results.length + ' 家店家' :
-    sentenceLines('名錄目前沒有符合的店家。可換個關鍵字或縣市，也可以清除篩選重找。');
+    sentenceLines(onlineOnly ? '目前找不到符合條件且有線上詢購管道的店家。' : '名錄目前沒有符合的店家。可換個關鍵字或縣市，也可以清除篩選重找。');
   $('no-results').hidden = Boolean(results.length);
   const listing = $('farms');
   const channelLinks = $('channel-links');
@@ -542,6 +554,8 @@ if ($('filters')) {
   const search = $('search');
   const category = $('category');
   const county = $('county');
+  const online = $('online');
+  if (online) online.checked = new URLSearchParams(location.search).get('online') === '1';
   const resultHeading = $('results-heading') || $('count');
   const focusResults = () => {
     if (!searchKey(search.value) && !county?.value) return;
@@ -554,13 +568,23 @@ if ($('filters')) {
     resetResults();
     focusResults();
   });
-  search.addEventListener('input', resetResults);
+  const guideQuery = $('guide-query');
+  let guideManual = false;
+  function syncGuideQuery() {
+    if (guideQuery && !guideManual) guideQuery.value = search.value;
+  }
+  guideQuery?.addEventListener('input', () => {guideManual = Boolean(guideQuery.value);});
+  syncGuideQuery();
+  search.addEventListener('input', () => {syncGuideQuery(); resetResults();});
   category?.addEventListener('change', resetResults);
   county?.addEventListener('change', resetResults);
+  online?.addEventListener('change', resetResults);
   $('clear').addEventListener('click', () => {
     search.value = '';
     if (category) category.value = '';
     if (county) county.value = '';
+    if (online) online.checked = false;
+    syncGuideQuery();
     resetResults();
     search.focus();
   });

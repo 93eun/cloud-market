@@ -234,3 +234,16 @@ footer { border-top: 1px solid var(--line); padding: .85rem 0; color: var(--mute
 @media (max-width: 450px) {
   .regional-table th, .regional-table td { padding: .45rem .35rem; font-size: .88rem; }
 }
+
+.quick-shop { margin-top: .8rem; }
+.quick-shop p { margin: 0; }
+.quick-shop .browse-links { margin-top: .2rem; gap: .3rem; }
+.quick-shop a { padding: 0 .55rem; border-radius: .45rem; border: 1px solid var(--line); font-size: .875rem; }
+.price-guide { padding: 1rem 1.2rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.price-guide h2 { color: var(--green-dark); }
+.price-guide-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) auto; align-items: end; gap: .6rem; margin-top: .65rem; }
+.price-guide-form label { display: block; margin-bottom: .25rem; font-weight: 675; }
+.online-filter { grid-column: 1 / -1; }
+.online-filter label { display: flex; align-items: center; gap: .5rem; min-height: 44px; }
+.online-filter input { width: 1.2rem; height: 1.2rem; min-height: auto; accent-color: var(--green); }
+@media (max-width: 520px) { .price-guide-form { grid-template-columns: minmax(0, 1fr); } }

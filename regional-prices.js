@@ -9,6 +9,10 @@
   const table = $('regional-table');
   const tbody = $('regional-rows');
   const more = $('regional-more');
+  const shop = $('regional-shop');
+  const shopLink = $('regional-shop-link');
+  let shopTimer, shopData;
+  let shopGeneration = 0;
   const names = {'104': '北農第二市場', '400': '台中果菜市場', '648': '西螺果菜市場', '800': '高雄果菜市場'};
   const keys = {'400': '台中市', '648': '西螺鎮', '800': '高雄市'};
   const kind = {N04: '蔬菜', N05: '水果'};
@@ -89,6 +93,34 @@
     return searchKey(value.replaceAll('甘藍', '高麗菜').replaceAll('甜橙', '柳丁').replaceAll('包心白-', '包心白菜-'));
   }
 
+  function offerOnlineShop() {
+    const generation = ++shopGeneration;
+    clearTimeout(shopTimer);
+    shop.hidden = true;
+    const term = query.value.trim();
+    const needle = foodKey(term);
+    if (!needle) return;
+    shopTimer = setTimeout(async () => {
+      try {
+        shopData ||= fetch('farms.json').then(r => {
+          if (!r.ok) throw new Error('Farm directory unavailable');
+          return r.json();
+        }).catch(error => { shopData = null; throw error; });
+        const directory = await shopData;
+        if (generation !== shopGeneration) return;
+        const farmQuery = term.includes('甘藍') ? term.replaceAll('甘藍', '高麗菜') : term;
+        const hasListedSeller = directory.some(farm => acceptsOnlineOrders(farm) &&
+          (farm['販售品項'] || '').split(/[｜|、]/).some(name => foodKey(name.trim()).includes(needle)));
+        if (!hasListedSeller) return;
+        shopLink.href = 'farms.html?' + new URLSearchParams({q: farmQuery, online: '1', from: 'price-search'});
+        shopLink.textContent = '找「' + farmQuery + '」的線上店家';
+        shop.hidden = false;
+      } catch {
+        // Keep the comparison usable if the separate farm directory cannot load.
+      }
+    }, 120);
+  }
+
   function paint() {
     if (!loaded) return;
     const needle = foodKey(query.value);
@@ -132,9 +164,11 @@
   form.addEventListener('submit', event => event.preventDefault());
   market.addEventListener('change', changeMarket);
   for (const control of [query, category]) control.addEventListener('input', () => {limit = page; paint();});
+  query.addEventListener('input', offerOnlineShop);
   more.addEventListener('click', () => {limit += page; paint();});
   const params = new URLSearchParams(location.search);
   if (Object.hasOwn(names, params.get('market'))) market.value = params.get('market');
   query.value = params.get('q') || '';
   changeMarket();
+  offerOnlineShop();
 })();
