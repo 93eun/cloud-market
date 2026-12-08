@@ -342,7 +342,7 @@ function renderFarms() {
     channelLinks.replaceChildren();
   }
   if (!grouped) {
-    listing.replaceChildren(...results.slice(0, visibleCount).map(farmCard));
+    listing.replaceChildren(...results.slice(0, visibleCount).map(result => farmCard(result, category)));
     return;
   }
 
@@ -367,14 +367,14 @@ function renderFarms() {
     const heading = element('h2', channel.name, 'channel-label tone-' + channel.color);
     heading.id = id;
     const cards = element('div', '', 'grid farm-grid');
-    cards.append(...entries.map(farmCard));
+    cards.append(...entries.map(result => farmCard(result, category)));
     section.append(heading, cards);
     sections.push(section);
   }
   listing.replaceChildren(...sections);
 }
 
-function farmCard({farm, items}) {
+function farmCard({farm, items}, selectedCategory) {
   const card = element('article', '', 'card farm-card');
   card.append(
     element('h3', farm['品牌名稱']),
@@ -396,14 +396,16 @@ function farmCard({farm, items}) {
   }
   if (farm['備註']) card.append(element('p', sentenceLines(farm['備註']), 'meta sentence-lines'));
   const links = element('div', '', 'links');
+  const purchaseCategory = farm.categories.includes(selectedCategory) ? selectedCategory : farm.categories[0];
+  const purchaseClass = 'purchase farm-purchase tone-' + (categoryColors.get(purchaseCategory) || 'neutral');
   const purchase = safeLink(channels.get(farm['購買管道'])?.action || '前往購買管道', farm['傳送門']);
   const profile = safeLink(purchase ? 'Threads 帳號' : '前往店家 Threads', farm['@帳號']);
   if (purchase) {
-    purchase.className = 'purchase';
+    purchase.className = purchaseClass;
     links.append(purchase);
   }
   if (profile && profile.href !== purchase?.href) {
-    if (!purchase) profile.className = 'purchase';
+    if (!purchase) profile.className = purchaseClass;
     links.append(profile);
   }
   if (links.childNodes.length) card.append(links);
