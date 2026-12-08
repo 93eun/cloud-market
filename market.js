@@ -460,7 +460,7 @@ async function loadMarketSnapshot() {
   const response = await fetch('tapmc-quotes.json', {cache: 'no-cache'});
   if (!response.ok) throw new Error('行情讀取失敗');
   const snapshot = await response.json();
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(snapshot.tradeDate) ||
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(snapshot.tradeDate) || snapshot.tradeDate > taipeiDay ||
       !Array.isArray(snapshot.records) || !snapshot.records.length) {
     throw new Error('無交易資料');
   }
@@ -476,8 +476,10 @@ async function showHomeCheapest() {
     const current = tradeDate === taipeiDay;
     $('cheapest-title').textContent = current ? '今日國產蔬果最低批發價' : '最近交易日國產蔬果最低批發價';
     const date = tradeDate.replaceAll('-', '/');
-    status.textContent = sentenceLines((current ? '交易日 ' + date : '目前顯示最近交易日 ' + date) +
-      '。依北農品項代碼排除進口與未能分類品項。依每公斤均價排序，同價時成交量多者優先。');
+    const gap = (Date.parse(taipeiDay) - Date.parse(tradeDate)) / 86400000;
+    status.textContent = sentenceLines('北農第二市場｜交易日 ' + date + '。' +
+      (gap > 3 ? '目前顯示上次成功取得的行情，最新價格請查北農。' : '') +
+      '國產蔬菜與水果各列 3 項，依每公斤交易均價由低到高排列，同價時成交量多者優先。此為批發價，非零售價。');
     const sections = [];
     for (const [category, tone] of [['蔬菜', 'green'], ['水果', 'orange']]) {
       const rows = records.filter((record) => record.category === category && record.unit === '公斤')
