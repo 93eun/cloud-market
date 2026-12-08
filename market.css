@@ -182,12 +182,12 @@ footer { border-top: 1px solid var(--line); padding: .85rem 0; color: var(--mute
 .purchase-group h2 { scroll-margin-top: 1rem; }
 .channel-links { display: flex; flex-wrap: wrap; gap: .35rem; margin: .55rem 0 .8rem; }
 .channel-label {
-  background: #eae2f4; color: #49375c;
+  background: var(--channel-bg, rgb(200 166 125 / .35)); color: var(--channel-ink, #553e29);
   display: inline-flex; align-items: center; padding: .25rem .65rem;
   border-radius: .4rem; font-size: 1rem; font-weight: 720;
 }
 .channel-links a { min-height: 44px; font-size: .875rem; }
-.channel-links a.channel-label:hover, .channel-links a.channel-label:focus-visible { color: #49375c; text-decoration: underline; }
+.channel-links a.channel-label:hover, .channel-links a.channel-label:focus-visible { color: var(--channel-ink, #553e29); text-decoration: underline; }
 .farm-card .links a { font-size: .875rem; }
 
 .page-back { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.25rem 0; }
@@ -253,5 +253,18 @@ footer { border-top: 1px solid var(--line); padding: .85rem 0; color: var(--mute
 .hero.hero-text { display: block; }
 .hero-text .hero-copy p { max-width: 45em; }
 .hero-text .site-search { max-width: 39rem; }
-.links .farm-purchase { background: #eae2f4; color: #49375c; border-color: currentColor; font-weight: 700; }
+.links .farm-purchase { background: var(--channel-bg, rgb(200 166 125 / .35)); color: var(--channel-ink, #553e29); border-color: var(--channel-border, rgb(200 166 125 / .65)); font-weight: 700; }
 .links .farm-purchase:hover, .links .farm-purchase:focus-visible { color: #49375c; text-decoration: underline; }
+
+/* Purchase channels share a palette across labels and retailer actions. */
+[data-channel="line"] { --channel-bg: rgb(102 166 137 / .35); --channel-border: rgb(102 166 137 / .72); --channel-ink: #214839; }
+[data-channel="message"] { --channel-bg: rgb(204 145 155 / .35); --channel-border: rgb(204 145 155 / .72); --channel-ink: #643740; }
+[data-channel="website"] { --channel-bg: rgb(132 173 201 / .35); --channel-border: rgb(132 173 201 / .72); --channel-ink: #294a63; }
+[data-channel="facebook"] { --channel-bg: rgb(150 151 203 / .35); --channel-border: rgb(150 151 203 / .72); --channel-ink: #37375e; }
+[data-channel="seven"] { --channel-bg: rgb(100 174 181 / .35); --channel-border: rgb(100 174 181 / .72); --channel-ink: #204b52; }
+[data-channel="form"] { --channel-bg: rgb(180 145 207 / .35); --channel-border: rgb(180 145 207 / .72); --channel-ink: #513963; }
+[data-channel="family"] { --channel-bg: rgb(170 176 92 / .35); --channel-border: rgb(170 176 92 / .72); --channel-ink: #454923; }
+[data-channel="shopee"] { --channel-bg: rgb(219 146 107 / .35); --channel-border: rgb(219 146 107 / .72); --channel-ink: #623c2b; }
+[data-channel="momo"] { --channel-bg: rgb(209 133 182 / .35); --channel-border: rgb(209 133 182 / .72); --channel-ink: #663650; }
+[data-channel="threads"] { --channel-bg: rgb(144 150 160 / .35); --channel-border: rgb(144 150 160 / .72); --channel-ink: #353b45; }
+[data-channel="other"] { --channel-bg: rgb(200 166 125 / .35); --channel-border: rgb(200 166 125 / .72); --channel-ink: #553e29; }

@@ -60,18 +60,18 @@ const categoryColors = new Map([
   ['米麵雜糧', 'gray'], ['天然清潔用品', 'brown'], ['官方平台', 'yellow'],
 ]);
 const channels = new Map([
-  ['官方line', {name: 'LINE 訂購', action: '前往 LINE 詢購'}],
-  ['私訊訂購', {name: '私訊訂購', action: '私訊店家'}],
-  ['官方網站', {name: '官方網站', action: '前往店家網站'}],
-  ['FB社團', {name: 'Facebook 社團', action: '前往 Facebook 社團'}],
-  ['賣貨便', {name: '賣貨便', action: '到賣貨便選購'}],
-  ['google表單', {name: 'Google 表單', action: '開啟訂購表單'}],
-  ['全家', {name: '全家賣場', action: '前往全家賣場'}],
-  ['蝦皮', {name: '蝦皮賣場', action: '前往蝦皮賣場'}],
-  ['momo', {name: 'momo 賣場', action: '前往 momo 賣場'}],
+  ['官方line', {name: 'LINE 訂購', tone: 'line', action: '前往 LINE 詢購'}],
+  ['私訊訂購', {name: '私訊訂購', tone: 'message', action: '私訊店家'}],
+  ['官方網站', {name: '官方網站', tone: 'website', action: '前往店家網站'}],
+  ['FB社團', {name: 'Facebook 社團', tone: 'facebook', action: '前往 Facebook 社團'}],
+  ['賣貨便', {name: '賣貨便', tone: 'seven', action: '到賣貨便選購'}],
+  ['google表單', {name: 'Google 表單', tone: 'form', action: '開啟訂購表單'}],
+  ['全家', {name: '全家賣場', tone: 'family', action: '前往全家賣場'}],
+  ['蝦皮', {name: '蝦皮賣場', tone: 'shopee', action: '前往蝦皮賣場'}],
+  ['momo', {name: 'momo 賣場', tone: 'momo', action: '前往 momo 賣場'}],
 ]);
-const threadsChannel = {name: 'Threads 聯絡'};
-const otherChannel = {name: '其他購買方式'};
+const threadsChannel = {name: 'Threads 聯絡', tone: 'threads'};
+const otherChannel = {name: '其他購買方式', tone: 'other'};
 const byStroke = new Intl.Collator('zh-Hant-TW', {collation: 'stroke'});
 let visibleCount = pageSize;
 let farms = [];
@@ -448,9 +448,7 @@ function renderFarms() {
 
   const groups = new Map();
   for (const result of results) {
-    const farm = result.farm;
-    const channel = farm['傳送門'] ? channels.get(farm['購買管道']) || otherChannel :
-      farm['@帳號'] ? threadsChannel : otherChannel;
+    const {channel} = farmPurchaseLinks(result.farm);
     if (!groups.has(channel)) groups.set(channel, []);
     groups.get(channel).push(result);
   }
@@ -460,11 +458,13 @@ function renderFarms() {
     entries.sort((a, b) => byStroke.compare(a.farm['品牌名稱'], b.farm['品牌名稱']));
     const id = 'purchase-group-' + (sections.length + 1);
     const jump = element('a', channel.name, 'channel-label');
+    jump.dataset.channel = channel.tone;
     jump.href = '#' + id;
     channelLinks.append(jump);
     const section = element('section', '', 'purchase-group');
     section.setAttribute('aria-labelledby', id);
     const heading = element('h2', channel.name, 'channel-label');
+    heading.dataset.channel = channel.tone;
     heading.id = id;
     const cards = element('div', '', 'grid farm-grid');
     cards.append(...entries.map(farmCard));
@@ -472,6 +472,13 @@ function renderFarms() {
     sections.push(section);
   }
   listing.replaceChildren(...sections);
+}
+
+function farmPurchaseLinks(farm) {
+  const channel = channels.get(farm['購買管道']) || otherChannel;
+  const purchase = safeLink(channel.action || '前往購買管道', farm['傳送門']);
+  const profile = safeLink(purchase ? 'Threads 帳號' : '前往店家 Threads', farm['@帳號']);
+  return {purchase, profile, channel: purchase ? channel : profile ? threadsChannel : otherChannel};
 }
 
 function farmCard({farm, items}) {
@@ -497,14 +504,17 @@ function farmCard({farm, items}) {
   if (farm['備註']) card.append(element('p', sentenceLines(farm['備註']), 'meta sentence-lines'));
   const links = element('div', '', 'links');
   const purchaseClass = 'purchase farm-purchase';
-  const purchase = safeLink(channels.get(farm['購買管道'])?.action || '前往購買管道', farm['傳送門']);
-  const profile = safeLink(purchase ? 'Threads 帳號' : '前往店家 Threads', farm['@帳號']);
+  const {purchase, profile, channel} = farmPurchaseLinks(farm);
   if (purchase) {
     purchase.className = purchaseClass;
+    purchase.dataset.channel = channel.tone;
     links.append(purchase);
   }
   if (profile && profile.href !== purchase?.href) {
-    if (!purchase) profile.className = purchaseClass;
+    if (!purchase) {
+      profile.className = purchaseClass;
+      profile.dataset.channel = channel.tone;
+    }
     links.append(profile);
   }
   if (links.childNodes.length) card.append(links);
