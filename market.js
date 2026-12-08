@@ -60,18 +60,18 @@ const categoryColors = new Map([
   ['米麵雜糧', 'gray'], ['天然清潔用品', 'brown'], ['官方平台', 'yellow'],
 ]);
 const channels = new Map([
-  ['官方line', {name: 'LINE 訂購', action: '前往 LINE 詢購', color: 'neutral'}],
-  ['私訊訂購', {name: '私訊訂購', action: '私訊店家', color: 'orange'}],
-  ['官方網站', {name: '官方網站', action: '前往店家網站', color: 'red'}],
-  ['FB社團', {name: 'Facebook 社團', action: '前往 Facebook 社團', color: 'green'}],
-  ['賣貨便', {name: '賣貨便', action: '到賣貨便選購', color: 'brown'}],
-  ['google表單', {name: 'Google 表單', action: '開啟訂購表單', color: 'yellow'}],
-  ['全家', {name: '全家賣場', action: '前往全家賣場', color: 'pink'}],
-  ['蝦皮', {name: '蝦皮賣場', action: '前往蝦皮賣場', color: 'gray'}],
-  ['momo', {name: 'momo 賣場', action: '前往 momo 賣場', color: 'blue'}],
+  ['官方line', {name: 'LINE 訂購', action: '前往 LINE 詢購'}],
+  ['私訊訂購', {name: '私訊訂購', action: '私訊店家'}],
+  ['官方網站', {name: '官方網站', action: '前往店家網站'}],
+  ['FB社團', {name: 'Facebook 社團', action: '前往 Facebook 社團'}],
+  ['賣貨便', {name: '賣貨便', action: '到賣貨便選購'}],
+  ['google表單', {name: 'Google 表單', action: '開啟訂購表單'}],
+  ['全家', {name: '全家賣場', action: '前往全家賣場'}],
+  ['蝦皮', {name: '蝦皮賣場', action: '前往蝦皮賣場'}],
+  ['momo', {name: 'momo 賣場', action: '前往 momo 賣場'}],
 ]);
-const threadsChannel = {name: 'Threads 聯絡', color: 'gray'};
-const otherChannel = {name: '其他購買方式', color: 'neutral'};
+const threadsChannel = {name: 'Threads 聯絡'};
+const otherChannel = {name: '其他購買方式'};
 const byStroke = new Intl.Collator('zh-Hant-TW', {collation: 'stroke'});
 let visibleCount = pageSize;
 let farms = [];
@@ -459,12 +459,12 @@ function renderFarms() {
   for (const [channel, entries] of sortedGroups) {
     entries.sort((a, b) => byStroke.compare(a.farm['品牌名稱'], b.farm['品牌名稱']));
     const id = 'purchase-group-' + (sections.length + 1);
-    const jump = element('a', channel.name, 'channel-label tone-' + channel.color);
+    const jump = element('a', channel.name, 'channel-label');
     jump.href = '#' + id;
     channelLinks.append(jump);
     const section = element('section', '', 'purchase-group');
     section.setAttribute('aria-labelledby', id);
-    const heading = element('h2', channel.name, 'channel-label tone-' + channel.color);
+    const heading = element('h2', channel.name, 'channel-label');
     heading.id = id;
     const cards = element('div', '', 'grid farm-grid');
     cards.append(...entries.map(result => farmCard(result, category)));

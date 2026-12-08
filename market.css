@@ -182,10 +182,12 @@ footer { border-top: 1px solid var(--line); padding: .85rem 0; color: var(--mute
 .purchase-group h2 { scroll-margin-top: 1rem; }
 .channel-links { display: flex; flex-wrap: wrap; gap: .35rem; margin: .55rem 0 .8rem; }
 .channel-label {
+  background: #eae2f4; color: #49375c;
   display: inline-flex; align-items: center; padding: .25rem .65rem;
   border-radius: .4rem; font-size: 1rem; font-weight: 720;
 }
 .channel-links a { min-height: 44px; font-size: .875rem; }
+.channel-links a.channel-label:hover, .channel-links a.channel-label:focus-visible { color: #49375c; text-decoration: underline; }
 .farm-card .links a { font-size: .875rem; }
 
 .page-back { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.25rem 0; }
