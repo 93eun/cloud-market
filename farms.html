@@ -6,19 +6,20 @@
 <meta name="description" content="台灣小農購買指南，依節氣找當季蔬果、參考批發行情，直接前往小農的購買管道。">
 <meta name="theme-color" content="#f8f5ed">
 <title>小農名錄｜雲端菜市場</title>
-<link rel="stylesheet" href="market.css?v=19">
-<script defer src="market.js?v=21"></script>
+<link rel="stylesheet" href="market.css?v=20">
+<script defer src="market.js?v=22"></script>
 </head>
 <body>
 <aside class="safety-banner" aria-label="防詐提醒">
   <p><strong>防詐提醒</strong>　下單前先確認店家身分和網址。 請勿提供驗證碼，也不要依指示操作 ATM 或匯款給不明帳戶。 遇到可疑情況，請撥 <a href="tel:165">165 反詐騙專線</a>。 <a class="disclaimer-link" href="#disclaimer">免責聲明</a></p>
 </aside>
-<header><nav aria-label="市場導覽"><a class="brand" href="index.html">雲端菜市場</a><div class="nav-links"><a href="index.html">首頁</a><a href="farms.html" aria-current="page">找小農</a><a href="season.html?from=directory">當季與週報</a><a href="prices.html?from=directory">批發行情</a></div></nav><div class="intro"><h1>小農名錄</h1><p>依品項找小農，進店家頁面確認供貨和配送，再向店家下單。</p></div></header>
+<header><nav aria-label="市場導覽"><a class="brand" href="index.html">雲端菜市場</a><div class="nav-links"><a href="index.html">首頁</a><a href="farms.html" aria-current="page">找小農</a><a href="season.html?from=directory">當季與週報</a><a href="prices.html?from=directory">批發行情</a></div></nav><div class="intro"><h1>小農名錄</h1><p>用食材、店家名稱或產地縣市找小農，再到店家頁面確認供貨與配送。</p></div></header>
 <main>
 <section id="directory">
   <form class="filters" id="filters" tabindex="-1" role="search" aria-label="搜尋小農">
-    <div><label for="search">輸入品項或店家名稱</label><div class="search-row"><input id="search" type="search" placeholder="例如：高麗菜、芭樂"><button id="clear" type="button">清除</button></div></div>
+    <div><label for="search">品項、店家或產地</label><div class="search-row"><input id="search" type="search" placeholder="例如：高麗菜、芭樂、雲林"><button id="clear" type="button">清除</button></div></div>
     <div><label for="category">販售類別</label><select id="category"><option value="">全部類別</option></select></div>
+    <div><label for="county">產地縣市</label><select id="county" name="county"><option value="">全部縣市</option></select></div>
   </form>
   <div class="product-suggestions" id="product-suggestions" hidden>
     <p id="suggestion-label">常見品項</p>

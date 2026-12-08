@@ -118,6 +118,16 @@ function searchKey(value) {
   return aliases.reduce((key, [pattern, replacement]) => key.replace(pattern, replacement), normalized);
 }
 
+function countyKey(value) {
+  return searchKey(value || '').replace(/台/g, '臺');
+}
+
+function countyMatches(farm, query) {
+  const key = countyKey(query);
+  return Boolean(key && farm.countyKey &&
+    (farm.countyKey === key || farm.countyKey.replace(/[縣市]$/, '') === key));
+}
+
 function productButton(name) {
   const button = element('button', name);
   button.type = 'button';
@@ -177,7 +187,7 @@ function renderWeeklyReport(section, report) {
   const period = reportPeriod(report);
   const homeLabel = $('home-' + section.period);
   if (homeLabel) {
-    homeLabel.textContent = section.label + ' ' + period + (taipeiDay > report.end ? '（已過期）' : '');
+    homeLabel.textContent = section.label + '週報 ' + period + (taipeiDay > report.end ? '（已過期）' : '');
   }
   const content = $(section.content);
   if (!content) return;
@@ -251,9 +261,6 @@ async function loadWeeklyReports() {
     if (!response.ok) throw new Error('週報讀取失敗');
     const reports = await response.json();
     for (const section of reportSections) renderWeeklyReport(section, reports[section.key]);
-    if ($('home-weekly')) {
-      $('home-weekly').hidden = !reportSections.every(({key}) => taipeiDay > reports[key].end);
-    }
     if ($('quotes')) loadPrices(showPriceCards(reports));
   } catch {
     if ($('quote-status')) $('quote-status').textContent = '暫時無法載入週報推薦品項。';
@@ -273,11 +280,11 @@ function browseLabels(items) {
   return [...labels.values()].sort((a, b) => a.localeCompare(b, 'zh-TW'));
 }
 
-function renderSuggestions(query, category) {
+function renderSuggestions(query, category, county) {
   const suggestions = $('product-suggestions');
   if (!suggestions) return;
   const products = browseLabels(farms
-    .filter((farm) => !category || farm.categories.includes(category))
+    .filter((farm) => (!category || farm.categories.includes(category)) && (!county || farm.countyKey === county))
     .flatMap((farm) => query ? itemsForQuery(farm, query) : farm.items));
   const common = ['高麗菜', '小黃瓜', '地瓜', '芭樂', '柳丁', '草莓'];
   const matches = query ? products.filter((name) => searchKey(name) !== query) : common.filter((name) => products.includes(name));
@@ -291,27 +298,29 @@ function renderFarms() {
   const query = searchKey($('search').value);
   const select = $('category');
   const category = select?.value;
+  const county = $('county')?.value;
+  const activeSearch = Boolean(query || county);
   if (select) select.className = category ? 'tone-' + (categoryColors.get(category) || 'neutral') : '';
   const homeResults = $('search-results');
   if (homeResults) {
-    homeResults.hidden = !query;
-    $('shop-ideas').hidden = Boolean(query);
-    if ($('home-cheapest')) $('home-cheapest').hidden = Boolean(query);
+    homeResults.hidden = !activeSearch;
+    $('shop-ideas').hidden = activeSearch;
+    if ($('home-cheapest')) $('home-cheapest').hidden = activeSearch;
   }
-  if (!directoryReady || (homeResults && !query)) return;
-  renderSuggestions(query, category);
+  if (!directoryReady || (homeResults && !activeSearch)) return;
+  renderSuggestions(query, category, county);
   const results = farms.flatMap((farm) => {
-    if (category && !farm.categories.includes(category)) return [];
+    if ((category && !farm.categories.includes(category)) || (county && farm.countyKey !== county)) return [];
     const items = itemsForQuery(farm, query);
     const brandMatch = farm.brandKey.includes(query);
     const categoryMatch = farm.categories.some((value) => searchKey(value) === query);
-    if (query && !items.length && !brandMatch && !categoryMatch) return [];
+    if (query && !items.length && !brandMatch && !categoryMatch && !countyMatches(farm, query)) return [];
     const rank = items.some(({key}) => key === query) || farm.brandKey === query ? 0 : items.length ? 1 : 2;
     return [{farm, items, rank}];
   });
   if (query) results.sort((a, b) => a.rank - b.rank);
   $('count').textContent = results.length ? '找到 ' + results.length + ' 家店家' :
-    sentenceLines('名錄目前沒有符合的店家。可換個名稱，或清除篩選重找。');
+    sentenceLines('名錄目前沒有符合的店家。可換個關鍵字或縣市，也可以清除篩選重找。');
   $('no-results').hidden = Boolean(results.length);
   const listing = $('farms');
   const channelLinks = $('channel-links');
@@ -409,6 +418,7 @@ async function loadFarms() {
         ...farm,
         categories: JSON.parse(farm['販售類別'] || '[]'),
         brandKey: searchKey(farm['品牌名稱']),
+        countyKey: countyKey(farm['產地縣市']),
         items: [...items.values()],
       };
     });
@@ -420,6 +430,17 @@ async function loadFarms() {
       }
       const requested = new URLSearchParams(location.search).get('category');
       if (categories.includes(requested)) select.value = requested;
+    }
+    const countySelect = $('county');
+    if (countySelect) {
+      const counties = new Map(farms.filter((farm) => farm.countyKey)
+        .map((farm) => [farm.countyKey, farm['產地縣市'].trim().replace(/台/g, '臺')]));
+      const sorted = [...counties].sort(([, a], [, b]) => byStroke.compare(a, b));
+      countySelect.append(...sorted.map(([key, label]) => new Option(label, key)));
+      const requested = new URLSearchParams(location.search).get('county');
+      const match = sorted.find(([key]) => key === countyKey(requested)) ||
+        sorted.find(([key]) => countyMatches({countyKey: key}, requested));
+      if (match) countySelect.value = match[0];
     }
     const list = $('product-list');
     if (list) {
@@ -519,9 +540,10 @@ async function loadPrices(cards) {
 if ($('filters')) {
   const search = $('search');
   const category = $('category');
+  const county = $('county');
   const resultHeading = $('results-heading') || $('count');
   const focusResults = () => {
-    if (!searchKey(search.value)) return;
+    if (!searchKey(search.value) && !county?.value) return;
     resultHeading.tabIndex = -1;
     resultHeading.focus();
   };
@@ -533,9 +555,11 @@ if ($('filters')) {
   });
   search.addEventListener('input', resetResults);
   category?.addEventListener('change', resetResults);
+  county?.addEventListener('change', resetResults);
   $('clear').addEventListener('click', () => {
     search.value = '';
     if (category) category.value = '';
+    if (county) county.value = '';
     resetResults();
     search.focus();
   });

@@ -6,8 +6,8 @@
 <meta name="description" content="台灣小農購買指南，依節氣找當季蔬果、參考批發行情，直接前往小農的購買管道。">
 <meta name="theme-color" content="#f8f5ed">
 <title>雲端菜市場</title>
-<link rel="stylesheet" href="market.css?v=19">
-<script defer src="market.js?v=21"></script>
+<link rel="stylesheet" href="market.css?v=20">
+<script defer src="market.js?v=22"></script>
 </head>
 <body>
 <aside class="safety-banner" aria-label="防詐提醒">
@@ -18,11 +18,12 @@
   <section class="hero" aria-labelledby="home-title">
     <div class="hero-copy">
       <h1 id="home-title">今天想買什麼？</h1>
-      <p>想在家買菜，也能直接跟台灣小農買。<br>
-    從想煮的食材開始找。</p>
+      <p>輸入想買的食材、店家名稱，或選擇產地縣市，再到店家頁面確認供貨和配送。</p>
       <form class="site-search" id="filters" action="farms.html" method="get" role="search">
         <label class="visually-hidden" for="search">搜尋品項或店家</label>
-        <input id="search" type="search" name="q" placeholder="試試高麗菜、柳丁，或店家名稱">
+        <input id="search" type="search" name="q" placeholder="例如：高麗菜、柳丁、雲林">
+        <label class="visually-hidden" for="county">產地縣市</label>
+        <select id="county" name="county"><option value="">全部縣市</option></select>
         <button type="submit" class="primary">找店家</button>
       </form>
       <div class="browse-links" id="directory" tabindex="-1" aria-label="依類別逛小農">
@@ -41,7 +42,7 @@
     </div>
     <p id="count" class="sentence-lines" role="status">正在載入小農名錄。</p>
     <p id="no-results" hidden><a href="farms.html">逛小農名錄</a>　<a href="season.html">看當季推薦</a></p>
-  <div class="grid farm-grid" id="farms"></div>
+    <div class="grid farm-grid" id="farms"></div>
     <button id="more" type="button" hidden>顯示更多店家</button>
   </section>
 
@@ -55,12 +56,11 @@
   <section id="shop-ideas" class="ideas" aria-labelledby="ideas-title">
     <div class="ideas-copy">
       <h2 id="ideas-title">不知道要買什麼？</h2>
-      <p>先看當季食材，再參考週報決定今天買哪些。</p>
+      <p>先看當季食材，再用市場週報比較價格趨勢。</p>
       <a id="season" class="text-link" href="season.html">看當季推薦與週報</a>
       <div class="weekly-links" aria-label="週報">
         <a id="home-vegetable-period" href="season.html#vegetable-weekly">蔬菜週報</a>
         <a id="home-fruit-period" href="season.html#weekly">水果週報</a>
-        <span id="home-weekly" class="meta" hidden>這兩期週報已過期</span>
       </div>
     </div>
     <div id="home-picks" class="home-picks" aria-label="從當季品項找店家"></div>
