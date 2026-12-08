@@ -253,5 +253,5 @@ footer { border-top: 1px solid var(--line); padding: .85rem 0; color: var(--mute
 .hero.hero-text { display: block; }
 .hero-text .hero-copy p { max-width: 45em; }
 .hero-text .site-search { max-width: 39rem; }
-.links .farm-purchase { border-color: currentColor; font-weight: 700; }
-.links .farm-purchase:hover { text-decoration: underline; }
+.links .farm-purchase { background: #eae2f4; color: #49375c; border-color: currentColor; font-weight: 700; }
+.links .farm-purchase:hover, .links .farm-purchase:focus-visible { color: #49375c; text-decoration: underline; }
