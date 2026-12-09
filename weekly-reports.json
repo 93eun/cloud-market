@@ -105,16 +105,26 @@
           {
             "name": "雪梨",
             "farmQuery": "雪梨",
-            "note": "台中偏貴，先比市場價格"
+            "note": "台中偏貴，先比市場價格",
+            "quoteCodes": [
+              "OW"
+            ]
           },
           {
             "name": "新疆洋香瓜",
-            "farmQuery": "新疆洋香瓜"
+            "farmQuery": "新疆洋香瓜",
+            "quoteCodes": [
+              "W4"
+            ]
           },
           {
             "name": "小玉西瓜",
             "farmQuery": "小玉西瓜",
-            "note": "高雄、台東持平"
+            "note": "高雄、台東持平；北農尚無法確認對應品項",
+            "quoteNames": [
+              "小玉西瓜",
+              "西瓜-小玉"
+            ]
           }
         ]
       },
@@ -122,15 +132,24 @@
         "items": [
           {
             "name": "椪柑",
-            "farmQuery": "椪柑"
+            "farmQuery": "椪柑",
+            "quoteCodes": [
+              "C1"
+            ]
           },
           {
             "name": "柳橙",
-            "farmQuery": "柳橙"
+            "farmQuery": "柳橙",
+            "quoteCodes": [
+              "E1"
+            ]
           },
           {
             "name": "甜柿",
-            "farmQuery": "甜柿"
+            "farmQuery": "甜柿",
+            "quoteCodes": [
+              "Z4"
+            ]
           }
         ]
       },
