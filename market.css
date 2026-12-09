@@ -258,6 +258,7 @@ footer { border-top: 1px solid var(--line); padding: .85rem 0; color: var(--mute
 
 /* Purchase channels share a palette across labels and retailer actions. */
 [data-channel="line"] { --channel-bg: rgb(102 166 137 / .35); --channel-border: rgb(102 166 137 / .72); --channel-ink: #214839; }
+[data-channel="line-community"] { --channel-bg: rgb(169 160 115 / .35); --channel-border: rgb(169 160 115 / .72); --channel-ink: #4d4327; }
 [data-channel="message"] { --channel-bg: rgb(204 145 155 / .35); --channel-border: rgb(204 145 155 / .72); --channel-ink: #643740; }
 [data-channel="website"] { --channel-bg: rgb(132 173 201 / .35); --channel-border: rgb(132 173 201 / .72); --channel-ink: #294a63; }
 [data-channel="facebook"] { --channel-bg: rgb(150 151 203 / .35); --channel-border: rgb(150 151 203 / .72); --channel-ink: #37375e; }

@@ -61,6 +61,7 @@ const categoryColors = new Map([
 ]);
 const channels = new Map([
   ['官方line', {name: 'LINE 訂購', tone: 'line', action: '前往 LINE 詢購'}],
+  ['LINE社群', {name: 'LINE 社群', tone: 'line-community', action: '前往 LINE 社群'}],
   ['私訊訂購', {name: '私訊訂購', tone: 'message', action: '私訊店家'}],
   ['官方網站', {name: '官方網站', tone: 'website', action: '前往店家網站'}],
   ['FB社團', {name: 'Facebook 社團', tone: 'facebook', action: '前往 Facebook 社團'}],
@@ -478,6 +479,7 @@ function farmPurchaseLinks(farm) {
   const channel = channels.get(farm['購買管道']) || otherChannel;
   const purchase = safeLink(channel.action || '前往購買管道', farm['傳送門']);
   const profile = safeLink(purchase ? 'Threads 帳號' : '前往店家 Threads', farm['@帳號']);
+  if (profile && /(^|\.)instagram\.com$/.test(profile.hostname)) profile.textContent = 'Instagram 帳號';
   return {purchase, profile, channel: purchase ? channel : profile ? threadsChannel : otherChannel};
 }
 
