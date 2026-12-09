@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f8f5ed">
 <title>小農名錄｜雲端市場</title>
 <link rel="stylesheet" href="market.css?v=27">
-<script defer src="market.js?v=31"></script>
+<script defer src="market.js?v=32"></script>
 </head>
 <body>
 <aside class="safety-banner" aria-label="防詐提醒">
@@ -19,7 +19,7 @@
   <form class="filters" id="filters" tabindex="-1" role="search" aria-label="搜尋小農">
     <div><label for="search">品項、店家或產地</label><div class="search-row"><input id="search" type="search" placeholder="例如：高麗菜、芭樂、雲林"><button id="clear" type="button">清除</button></div></div>
     <div><label for="category">販售類別</label><select id="category"><option value="">全部類別</option></select></div>
-    <div><label for="county">產地縣市</label><select id="county" name="county"><option value="">全部縣市</option></select></div>
+    <div><label for="county">依生產地篩選</label><select id="county" name="county" aria-describedby="origin-help"><option value="">不限生產地</option></select><p id="origin-help" class="meta">這裡篩選的是食材產地；配送與自取請看店家說明。</p></div>
     <div class="online-filter"><label for="online"><input type="checkbox" id="online" name="online" value="1"> 只看有線上訂購或私訊詢購管道的店家</label></div>
   </form>
   <div class="product-suggestions" id="product-suggestions" hidden>

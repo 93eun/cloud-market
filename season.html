@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f8f5ed">
 <title>當季推薦｜雲端市場</title>
 <link rel="stylesheet" href="market.css?v=27">
-<script defer src="market.js?v=31"></script>
+<script defer src="market.js?v=32"></script>
 <link rel="stylesheet" href="shopping-guide.css?v=2">
 </head>
 <body>
@@ -28,8 +28,9 @@
     <a class="guide-action guide-outline" href="#vegetable-weekly">看完整週報 <span aria-hidden="true">↗</span></a>
   </div>
   <div id="guide-county-wrap" class="guide-county" hidden>
-    <label for="guide-county">想找哪個產地的店家？</label>
-    <select id="guide-county"><option value="">所有縣市</option></select>
+    <label for="guide-county">依生產地篩選</label>
+    <select id="guide-county" aria-describedby="guide-origin-help"><option value="">不限生產地</option></select>
+    <p id="guide-origin-help" class="meta">此篩選依食材生產地，不是購買或取貨地。</p>
   </div>
   <div id="guide-cards"></div>
   <p class="guide-footnote">來自蔬果週報的市場預測，僅供參考。批發均價不是店家售價；供貨、宅配與自取請向店家確認。</p>

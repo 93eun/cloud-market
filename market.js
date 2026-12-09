@@ -425,13 +425,13 @@ function renderFarms() {
     const items = itemsForQuery(farm, query);
     const brandMatch = farm.brandKey.includes(query);
     const categoryMatch = farm.categories.some((value) => searchKey(value) === query);
-    if (query && !items.length && !brandMatch && !categoryMatch && !countyMatches(farm, query)) return [];
+    if (query && !items.length && !brandMatch && !categoryMatch && !farm.originKey.includes(query) && !countyMatches(farm, query)) return [];
     const rank = items.some(({key}) => key === query) || farm.brandKey === query ? 0 : items.length ? 1 : 2;
     return [{farm, items, rank}];
   });
   if (query) results.sort((a, b) => a.rank - b.rank);
   $('count').textContent = results.length ? '找到 ' + results.length + ' 家店家' :
-    sentenceLines(onlineOnly ? '目前找不到符合條件且有線上詢購管道的店家。' : '名錄目前沒有符合的店家。可換個關鍵字或縣市，也可以清除篩選重找。');
+    sentenceLines(onlineOnly ? '目前找不到符合條件且有線上詢購管道的店家。' : '名錄目前沒有符合的店家。可換個關鍵字或生產地，也可以清除篩選重找。');
   $('no-results').hidden = Boolean(results.length);
   const listing = $('farms');
   const channelLinks = $('channel-links');
@@ -485,7 +485,7 @@ function farmCard({farm, items}) {
   const card = element('article', '', 'card farm-card');
   card.append(
     element('h3', farm['品牌名稱']),
-    element('p', '產地 ' + (farm['產地縣市'] || '未提供'), 'farm-origin')
+    element('p', '生產地：' + ([farm['產地縣市'], farm['生產地細節']].filter(Boolean).join('・') || '未提供'), 'farm-origin')
   );
   if (farm.categories.length) {
     const categories = element('div', '', 'farm-categories');
@@ -540,6 +540,7 @@ async function loadFarms() {
         ...farm,
         categories: JSON.parse(farm['販售類別'] || '[]'),
         brandKey: searchKey(farm['品牌名稱']),
+        originKey: searchKey(farm['生產地細節'] || ''),
         countyKey: countyKey(farm['產地縣市']),
         items: [...items.values()],
       };
