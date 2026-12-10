@@ -6,8 +6,8 @@
 <meta name="description" content="台灣小農購買指南，依節氣找當季蔬果、參考批發行情，直接前往小農的購買管道。">
 <meta name="theme-color" content="#f8f5ed">
 <title>小農名錄｜雲端市場</title>
-<link rel="stylesheet" href="market.css?v=28">
-<script defer src="market.js?v=33"></script>
+<link rel="stylesheet" href="market.css?v=29">
+<script defer src="market.js?v=34"></script>
 </head>
 <body>
 <aside class="safety-banner" aria-label="防詐提醒">
@@ -21,6 +21,10 @@
     <div><label for="category">販售類別</label><select id="category"><option value="">全部類別</option></select></div>
     <div><label for="county">依生產地篩選</label><select id="county" name="county" aria-describedby="origin-help"><option value="">不限生產地</option></select><p id="origin-help" class="meta">這裡篩選的是食材產地；配送與自取請看店家說明。</p></div>
     <div class="online-filter"><label for="online"><input type="checkbox" id="online" name="online" value="1"> 只看有線上訂購或私訊詢購管道的店家</label></div>
+    <div class="favorite-filters">
+      <label for="favorite-farms"><input type="checkbox" id="favorite-farms"> 只看收藏<span id="favorite-count"></span></label>
+      <p class="meta">點星號收藏店家，清單會保存在這個瀏覽器。</p>
+    </div>
   </form>
   <div class="product-suggestions" id="product-suggestions" hidden>
     <p id="suggestion-label">常見品項</p>

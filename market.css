@@ -269,3 +269,15 @@ footer { border-top: 1px solid var(--line); padding: .85rem 0; color: var(--mute
 [data-channel="momo"] { --channel-bg: rgb(209 133 182 / .35); --channel-border: rgb(209 133 182 / .72); --channel-ink: #663650; }
 [data-channel="threads"] { --channel-bg: rgb(144 150 160 / .35); --channel-border: rgb(144 150 160 / .72); --channel-ink: #353b45; }
 [data-channel="other"] { --channel-bg: rgb(200 166 125 / .35); --channel-border: rgb(200 166 125 / .72); --channel-ink: #553e29; }
+
+/* Directory favorites: distinct from category and purchase-channel badges. */
+.farm-card-title { width: 100%; display: flex; align-items: flex-start; justify-content: space-between; gap: .45rem; }
+.farm-card-title h3 { min-width: 0; overflow-wrap: anywhere; }
+.farm-favorite { border: 1px solid #aa956d; background: #fffaf0; color: #695333; border-radius: .75rem; display: inline-flex; align-items: center; gap: .28rem; flex: none; min-height: 44px; padding: 0 .55rem; font-size: .8rem; line-height: 1; white-space: nowrap; }
+.farm-favorite-icon { font-size: 1.22rem; line-height: 1; }
+.farm-favorite[aria-pressed="true"] { background: #f2e4bd; color: #584415; border-color: #a88a4f; }
+.farm-favorite:focus-visible, .favorite-filters input:focus-visible { outline: 2px solid #665229; outline-offset: 2px; }
+.favorite-filters { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .25rem .75rem; align-items: center; padding-top: .4rem; border-top: 1px solid var(--line); }
+.filters .favorite-filters label { display: inline-flex; align-items: center; min-height: 44px; gap: .4rem; padding: 0 .65rem; margin: 0; color: #584415; background: #fff7e4; border-radius: .7rem; }
+.favorite-filters input { width: 1.15rem; height: 1.15rem; min-height: 0; accent-color: #745b2a; }
+.favorite-filters .meta { margin: 0; }

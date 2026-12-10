@@ -399,6 +399,57 @@ function renderSuggestions(query, category, county, onlineOnly) {
   suggestions.hidden = shown.length === 0;
 }
 
+const favoritesStorageKey = 'cloud-market:favorites:v1';
+function readFavorites() {
+  try {
+    const entries = JSON.parse(localStorage.getItem(favoritesStorageKey) || '[]');
+    return new Set(Array.isArray(entries) ? entries.filter(id => typeof id === 'string') : []);
+  } catch { return new Set(); }
+}
+let favoriteFarms = readFavorites();
+function updateFavoritesCount() {
+  const count = $('favorite-count');
+  if (count && directoryReady) count.textContent = '（' + farms.filter(farm => favoriteFarms.has(farm.favoriteId)).length + '）';
+}
+function renderFavoriteState(button, selected) {
+  button.setAttribute('aria-pressed', String(selected));
+  button.firstElementChild.textContent = selected ? '★' : '☆';
+  button.lastElementChild.textContent = selected ? '已收藏' : '收藏';
+}
+function favoriteButton(farm) {
+  const button = element('button', '', 'farm-favorite');
+  button.type = 'button';
+  button.setAttribute('aria-label', '收藏 ' + farm['品牌名稱']);
+  const star = element('span', '', 'farm-favorite-icon');
+  star.setAttribute('aria-hidden', 'true');
+  button.append(star, element('span', ''));
+  renderFavoriteState(button, favoriteFarms.has(farm.favoriteId));
+  button.addEventListener('click', () => {
+    const selected = !favoriteFarms.has(farm.favoriteId);
+    if (selected) favoriteFarms.add(farm.favoriteId);
+    else favoriteFarms.delete(farm.favoriteId);
+    try { localStorage.setItem(favoritesStorageKey, JSON.stringify([...favoriteFarms])); }
+    catch {
+      let warning = $('favorites-storage-warning');
+      if (!warning) {
+        warning = element('p', '', 'meta favorites-warning');
+        warning.id = 'favorites-storage-warning';
+        warning.setAttribute('role', 'status');
+        ($('favorite-farms')?.closest('.favorite-filters') || $('search-results'))?.prepend(warning);
+      }
+      warning.textContent = '這個瀏覽器未允許儲存，收藏只會保留到這次頁面關閉。';
+    }
+    if ($('favorite-farms')?.checked && !selected) {
+      resetResults();
+      $('favorite-farms').focus();
+    } else {
+      renderFavoriteState(button, selected);
+      updateFavoritesCount();
+    }
+  });
+  return button;
+}
+
 function renderFarms() {
   const query = searchKey($('search').value);
   const select = $('category');
@@ -419,10 +470,13 @@ function renderFarms() {
     if (county) params.set('county', county);
     $('all-farm-results').href = 'farms.html?' + params;
   }
-  renderSuggestions(query, category, county, onlineOnly);
+  const favoritesOnly = Boolean($('favorite-farms')?.checked);
+  updateFavoritesCount();
+  if (favoritesOnly) $('product-suggestions').hidden = true;
+  else renderSuggestions(query, category, county, onlineOnly);
   const results = farms.flatMap((farm) => {
     if ((category && !farm.categories.includes(category)) || (county && farm.countyKey !== county) ||
-        (onlineOnly && !acceptsOnlineOrders(farm))) return [];
+        (onlineOnly && !acceptsOnlineOrders(farm)) || (favoritesOnly && !favoriteFarms.has(farm.favoriteId))) return [];
     const items = itemsForQuery(farm, query);
     const brandMatch = farm.brandKey.includes(query);
     const categoryMatch = farm.categories.some((value) => searchKey(value) === query);
@@ -431,9 +485,12 @@ function renderFarms() {
     return [{farm, items, rank}];
   });
   if (query) results.sort((a, b) => a.rank - b.rank);
-  $('count').textContent = results.length ? '找到 ' + results.length + ' 家店家' :
+  $('count').textContent = favoritesOnly ?
+    (results.length ? '找到 ' + results.length + ' 家已收藏店家' :
+      ($('favorite-count')?.textContent === '（0）' ? '還沒有收藏。點店家卡片右上角的星號就能收藏。' : '這些條件下沒有收藏的店家，可清除其他篩選條件再找。')) :
+    results.length ? '找到 ' + results.length + ' 家店家' :
     sentenceLines(onlineOnly ? '目前找不到符合條件且有線上詢購管道的店家。' : '名錄目前沒有符合的店家。可換個關鍵字或生產地，也可以清除篩選重找。');
-  $('no-results').hidden = Boolean(results.length);
+  $('no-results').hidden = favoritesOnly || Boolean(results.length);
   const listing = $('farms');
   const channelLinks = $('channel-links');
   const grouped = Boolean(category && channelLinks);
@@ -485,8 +542,10 @@ function farmPurchaseLinks(farm) {
 
 function farmCard({farm, items}) {
   const card = element('article', '', 'card farm-card');
+  const title = element('div', '', 'farm-card-title');
+  title.append(element('h3', farm['品牌名稱']), favoriteButton(farm));
   card.append(
-    element('h3', farm['品牌名稱']),
+    title,
     element('p', '生產地：' + ([farm['產地縣市'], farm['生產地細節']].filter(Boolean).join('・') || '未提供'), 'farm-origin')
   );
   if (farm.categories.length) {
@@ -542,6 +601,7 @@ async function loadFarms() {
         ...farm,
         categories: JSON.parse(farm['販售類別'] || '[]'),
         brandKey: searchKey(farm['品牌名稱']),
+        favoriteId: (farm['店家編號'] || farm['品牌名稱']).normalize('NFKC').trim(),
         originKey: searchKey(farm['生產地細節'] || ''),
         countyKey: countyKey(farm['產地縣市']),
         items: [...items.values()],
@@ -695,6 +755,13 @@ if ($('filters')) {
   category?.addEventListener('change', resetResults);
   county?.addEventListener('change', resetResults);
   online?.addEventListener('change', resetResults);
+  $('favorite-farms')?.addEventListener('change', resetResults);
+  window.addEventListener('storage', (event) => {
+    if (event.key === favoritesStorageKey || event.key === null) {
+      favoriteFarms = readFavorites();
+      renderFarms();
+    }
+  });
   $('clear').addEventListener('click', () => {
     search.value = '';
     if (category) category.value = '';
