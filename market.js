@@ -1,4 +1,15 @@
 const $ = (id) => document.getElementById(id);
+const directoryScope = document.body.dataset.directory || '';
+const seafoodCategory = '海鮮';
+const isAquaticVendor = farm => farm.categories.includes(seafoodCategory);
+
+function aquaticResultsUrl(params) {
+  const target = new URL('aquatic.html', location.href);
+  target.search = params.toString();
+  target.searchParams.delete('category');
+  return target;
+}
+
 const terms = '春分 清明 穀雨 立夏 小滿 芒種 夏至 小暑 大暑 立秋 處暑 白露 秋分 寒露 霜降 立冬 小雪 大雪 冬至 小寒 大寒 立春 雨水 驚蟄'.split(' ');
 
 const produce = {
@@ -391,7 +402,7 @@ function renderSuggestions(query, category, county, onlineOnly) {
   const products = browseLabels(farms
     .filter((farm) => (!category || farm.categories.includes(category)) && (!county || farm.countyKey === county) && (!onlineOnly || acceptsOnlineOrders(farm)))
     .flatMap((farm) => query ? itemsForQuery(farm, query) : farm.items));
-  const common = ['高麗菜', '小黃瓜', '地瓜', '芭樂', '柳丁', '草莓'];
+  const common = directoryScope === 'aquatic' ? ['白蝦', '虱目魚', '鱸魚', '牡蠣', '蛤蜊'] : ['高麗菜', '小黃瓜', '地瓜', '芭樂', '柳丁', '草莓'];
   const matches = query ? products.filter((name) => searchKey(name) !== query) : common.filter((name) => products.includes(name));
   const shown = (query || !category ? matches : [...new Set([...matches, ...products])]).slice(0, 6);
   $('suggestion-label').textContent = query ? '相符品項' : category ? '此類別的品項' : '常見品項';
@@ -469,6 +480,14 @@ function renderFarms() {
     if ($('search').value.trim()) params.set('q', $('search').value.trim());
     if (county) params.set('county', county);
     $('all-farm-results').href = 'farms.html?' + params;
+  }
+  const aquaticResults = $('aquatic-results');
+  if (aquaticResults) {
+    const params = new URLSearchParams();
+    if ($('search').value.trim()) params.set('q', $('search').value.trim());
+    if (county) params.set('county', county);
+    if (onlineOnly) params.set('online', '1');
+    aquaticResults.href = aquaticResultsUrl(params).href;
   }
   const favoritesOnly = Boolean($('favorite-farms')?.checked);
   updateFavoritesCount();
@@ -591,7 +610,7 @@ async function loadFarms() {
   try {
     const response = await fetch('farms.json');
     if (!response.ok) throw new Error('名錄讀取失敗');
-    farms = (await response.json()).map((farm) => {
+    const allVendors = (await response.json()).map((farm) => {
       const items = new Map();
       for (const name of (farm['販售品項'] || '').split(/[｜|、]/).map((name) => name.trim()).filter(Boolean)) {
         const key = searchKey(name);
@@ -607,6 +626,21 @@ async function loadFarms() {
         items: [...items.values()],
       };
     });
+    if (directoryScope === 'farms') {
+      const params = new URLSearchParams(location.search);
+      const brandQuery = searchKey(params.get('q') || '');
+      const oldSeafoodLink = params.get('category') === seafoodCategory;
+      const knownAquaticShop = brandQuery && allVendors.some(farm => isAquaticVendor(farm) && farm.brandKey.includes(brandQuery)) &&
+        !allVendors.some(farm => !isAquaticVendor(farm) && farm.brandKey.includes(brandQuery));
+      if (oldSeafoodLink || knownAquaticShop) {
+        const target = aquaticResultsUrl(params);
+        target.hash = location.hash;
+        location.replace(target.href);
+        return;
+      }
+    }
+    farms = directoryScope === 'aquatic' ? allVendors.filter(isAquaticVendor) :
+      directoryScope === 'farms' ? allVendors.filter(farm => !isAquaticVendor(farm)) : allVendors;
     const select = $('category');
     if (select) {
       const categories = [...new Set(farms.flatMap((farm) => farm.categories))];
