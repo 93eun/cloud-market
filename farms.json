@@ -1198,7 +1198,18 @@
     "產季": null,
     "購買管道": "官方網站",
     "傳送門": "https://formosapear.com.tw/",
-    "@帳號": null,
+    "@帳號": "https://www.threads.com/@formosapear",
+    "備註": null
+  },
+  {
+    "品牌名稱": "L釋迦",
+    "產地縣市": "臺東縣",
+    "販售類別": "[\"水果\"]",
+    "販售品項": "釋迦",
+    "產季": null,
+    "購買管道": "官方line",
+    "傳送門": "https://line.me/R/ti/p/@363lezbc",
+    "@帳號": "https://www.threads.com/@l0976690676",
     "備註": null
   }
 ]
