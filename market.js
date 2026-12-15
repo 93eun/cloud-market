@@ -3,8 +3,13 @@ const directoryScope = document.body.dataset.directory || '';
 const seafoodCategory = '海鮮';
 const isAquaticVendor = farm => farm.categories.includes(seafoodCategory);
 
-function aquaticResultsUrl(params) {
-  const target = new URL('aquatic.html', location.href);
+const meatCategory = '肉品';
+const isMeatVendor = farm => farm.categories.includes(meatCategory);
+const isFarmVendor = farm => !isAquaticVendor(farm) && (!isMeatVendor(farm) ||
+  farm.categories.some(category => ![meatCategory, '懶人料理包'].includes(category)));
+
+function directoryResultsUrl(page, params) {
+  const target = new URL(page, location.href);
   target.search = params.toString();
   target.searchParams.delete('category');
   return target;
@@ -402,7 +407,8 @@ function renderSuggestions(query, category, county, onlineOnly) {
   const products = browseLabels(farms
     .filter((farm) => (!category || farm.categories.includes(category)) && (!county || farm.countyKey === county) && (!onlineOnly || acceptsOnlineOrders(farm)))
     .flatMap((farm) => query ? itemsForQuery(farm, query) : farm.items));
-  const common = directoryScope === 'aquatic' ? ['白蝦', '虱目魚', '鱸魚', '牡蠣', '蛤蜊'] : ['高麗菜', '小黃瓜', '地瓜', '芭樂', '柳丁', '草莓'];
+  const common = directoryScope === 'aquatic' ? ['白蝦', '虱目魚', '鱸魚', '牡蠣', '蛤蜊'] :
+    directoryScope === 'meat' ? ['雞肉', '豬肉', '鵝肉', '牛肉'] : ['高麗菜', '小黃瓜', '地瓜', '芭樂', '柳丁', '草莓'];
   const matches = query ? products.filter((name) => searchKey(name) !== query) : common.filter((name) => products.includes(name));
   const shown = (query || !category ? matches : [...new Set([...matches, ...products])]).slice(0, 6);
   $('suggestion-label').textContent = query ? '相符品項' : category ? '此類別的品項' : '常見品項';
@@ -481,13 +487,14 @@ function renderFarms() {
     if (county) params.set('county', county);
     $('all-farm-results').href = 'farms.html?' + params;
   }
-  const aquaticResults = $('aquatic-results');
-  if (aquaticResults) {
+  for (const [id, page] of [['aquatic-results', 'aquatic.html'], ['meat-results', 'meat.html']]) {
+    const link = $(id);
+    if (!link) continue;
     const params = new URLSearchParams();
     if ($('search').value.trim()) params.set('q', $('search').value.trim());
     if (county) params.set('county', county);
     if (onlineOnly) params.set('online', '1');
-    aquaticResults.href = aquaticResultsUrl(params).href;
+    link.href = directoryResultsUrl(page, params).href;
   }
   const favoritesOnly = Boolean($('favorite-farms')?.checked);
   updateFavoritesCount();
@@ -629,18 +636,21 @@ async function loadFarms() {
     if (directoryScope === 'farms') {
       const params = new URLSearchParams(location.search);
       const brandQuery = searchKey(params.get('q') || '');
-      const oldSeafoodLink = params.get('category') === seafoodCategory;
-      const knownAquaticShop = brandQuery && allVendors.some(farm => isAquaticVendor(farm) && farm.brandKey.includes(brandQuery)) &&
-        !allVendors.some(farm => !isAquaticVendor(farm) && farm.brandKey.includes(brandQuery));
-      if (oldSeafoodLink || knownAquaticShop) {
-        const target = aquaticResultsUrl(params);
+      const category = params.get('category');
+      const branded = brandQuery ? allVendors.filter(farm => farm.brandKey.includes(brandQuery)) : [];
+      const moved = branded.length && !branded.some(isFarmVendor);
+      const page = category === seafoodCategory || (moved && branded.every(isAquaticVendor)) ? 'aquatic.html' :
+        category === meatCategory || (moved && branded.every(isMeatVendor)) ? 'meat.html' : '';
+      if (page) {
+        const target = directoryResultsUrl(page, params);
         target.hash = location.hash;
         location.replace(target.href);
         return;
       }
     }
     farms = directoryScope === 'aquatic' ? allVendors.filter(isAquaticVendor) :
-      directoryScope === 'farms' ? allVendors.filter(farm => !isAquaticVendor(farm)) : allVendors;
+      directoryScope === 'meat' ? allVendors.filter(isMeatVendor) :
+      directoryScope === 'farms' ? allVendors.filter(isFarmVendor) : allVendors;
     const select = $('category');
     if (select) {
       const categories = [...new Set(farms.flatMap((farm) => farm.categories))];
@@ -871,3 +881,32 @@ async function loadPublishDate() {
 }
 
 loadPublishDate();
+
+async function loadDirectoryUpdateDate() {
+  const display = $('directory-updated-at');
+  if (!display) return;
+  const original = display.dateTime;
+  const cacheKey = 'cloud-market:directory-date:v1';
+  function show(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || value < display.dateTime) return;
+    display.dateTime = value;
+    display.textContent = value.replaceAll('-', '/');
+  }
+  try { show(localStorage.getItem(cacheKey) || original); } catch {}
+  try {
+    const response = await fetch('https://api.github.com/repos/93eun/cloud-market/commits?sha=main&path=farms.json&per_page=1', {
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!response.ok) return;
+    const [latest] = await response.json();
+    const timestamp = new Date(latest?.commit?.committer?.date || '');
+    if (Number.isNaN(timestamp.getTime())) return;
+    const date = new Intl.DateTimeFormat('sv-SE', {
+      timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit',
+    }).format(timestamp);
+    show(date);
+    try { localStorage.setItem(cacheKey, display.dateTime); } catch {}
+  } catch { /* Leave the last confirmed date visible. */ }
+}
+
+loadDirectoryUpdateDate();
