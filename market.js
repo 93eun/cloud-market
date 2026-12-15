@@ -87,7 +87,6 @@ const channels = new Map([
   ['蝦皮', {name: '蝦皮賣場', tone: 'shopee', action: '前往蝦皮賣場'}],
   ['momo', {name: 'momo 賣場', tone: 'momo', action: '前往 momo 賣場'}],
 ]);
-const threadsChannel = {name: 'Threads 聯絡', tone: 'threads'};
 const otherChannel = {name: '其他購買方式', tone: 'other'};
 const byStroke = new Intl.Collator('zh-Hant-TW', {collation: 'stroke'});
 let visibleCount = pageSize;
@@ -501,6 +500,7 @@ function renderFarms() {
   if (favoritesOnly) $('product-suggestions').hidden = true;
   else renderSuggestions(query, category, county, onlineOnly);
   const results = farms.flatMap((farm) => {
+    if (farm['僅官方區'] && category !== '官方平台') return [];
     if ((category && !farm.categories.includes(category)) || (county && farm.countyKey !== county) ||
         (onlineOnly && !acceptsOnlineOrders(farm)) || (favoritesOnly && !favoriteFarms.has(farm.favoriteId))) return [];
     const items = itemsForQuery(farm, query);
@@ -558,18 +558,48 @@ function renderFarms() {
   listing.replaceChildren(...sections);
 }
 
+function farmSocialLinks(farm) {
+  const profiles = new Map();
+  for (const value of [farm['@帳號'], farm['傳送門']]) {
+    const link = safeLink('', value);
+    if (!link) continue;
+    const url = new URL(link.href);
+    if (url.protocol !== 'https:' || url.port || url.username || url.password) continue;
+    const host = url.hostname.replace(/^www\./, '');
+    const path = url.pathname.replace(/\/$/, '');
+    let platform;
+    if (/^threads\.(com|net)$/.test(host) && /^\/@[\w.]+$/.test(path)) platform = 'Threads';
+    else if (host === 'instagram.com' && /^\/[\w.]+$/.test(path) &&
+             !/^\/(accounts|explore|reels?|stories|direct|p|share|about|developer)$/i.test(path)) platform = 'IG';
+    else if ((host === 'facebook.com' || host === 'm.facebook.com') &&
+             value === farm['@帳號']) platform = 'Facebook';
+    if (!platform) continue;
+    const key = platform + ':' + path.toLowerCase() + (platform === 'Facebook' ? url.search : '');
+    if (profiles.has(key)) continue;
+    link.className = 'farm-social-link';
+    link.textContent = platform;
+    link.setAttribute('aria-label', farm['品牌名稱'] + ' 的 ' + platform + ' 社群頁');
+    profiles.set(key, {platform, link});
+  }
+  const links = [...profiles.values()];
+  const threadsOrIG = links.filter(({platform}) => platform !== 'Facebook');
+  return (threadsOrIG.length ? threadsOrIG : links).map(({link}) => link);
+}
+
 function farmPurchaseLinks(farm) {
   const channel = channels.get(farm['購買管道']) || otherChannel;
   const purchase = safeLink(channel.action || '前往購買管道', farm['傳送門']);
-  const profile = safeLink(purchase ? 'Threads 帳號' : '前往店家 Threads', farm['@帳號']);
-  if (profile && /(^|\.)instagram\.com$/.test(profile.hostname)) profile.textContent = 'Instagram 帳號';
-  return {purchase, profile, channel: purchase ? channel : profile ? threadsChannel : otherChannel};
+  return {purchase, channel: purchase ? channel : otherChannel};
 }
 
 function farmCard({farm, items}) {
   const card = element('article', '', 'card farm-card');
   const title = element('div', '', 'farm-card-title');
-  title.append(element('h3', farm['品牌名稱']), favoriteButton(farm));
+  const identity = element('div', '', 'farm-card-identity');
+  const socials = farmSocialLinks(farm);
+  identity.append(element('h3', farm['品牌名稱']),
+    ...(socials.length ? socials : [element('span', '未附社群', 'farm-social-empty')]));
+  title.append(identity, favoriteButton(farm));
   card.append(
     title,
     element('p', '生產地：' + ([farm['產地縣市'], farm['生產地細節']].filter(Boolean).join('・') || '未提供'), 'farm-origin')
@@ -591,18 +621,11 @@ function farmCard({farm, items}) {
   if (farm['備註']) card.append(element('p', sentenceLines(farm['備註']), 'meta sentence-lines'));
   const links = element('div', '', 'links');
   const purchaseClass = 'purchase farm-purchase';
-  const {purchase, profile, channel} = farmPurchaseLinks(farm);
+  const {purchase, channel} = farmPurchaseLinks(farm);
   if (purchase) {
     purchase.className = purchaseClass;
     purchase.dataset.channel = channel.tone;
     links.append(purchase);
-  }
-  if (profile && profile.href !== purchase?.href) {
-    if (!purchase) {
-      profile.className = purchaseClass;
-      profile.dataset.channel = channel.tone;
-    }
-    links.append(profile);
   }
   if (links.childNodes.length) card.append(links);
   return card;

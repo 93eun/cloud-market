@@ -281,3 +281,11 @@ footer { border-top: 1px solid var(--line); padding: .85rem 0; color: var(--mute
 .filters .favorite-filters label { display: inline-flex; align-items: center; min-height: 44px; gap: .4rem; padding: 0 .65rem; margin: 0; color: #584415; background: #fff7e4; border-radius: .7rem; }
 .favorite-filters input { width: 1.15rem; height: 1.15rem; min-height: 0; accent-color: #745b2a; }
 .favorite-filters .meta { margin: 0; }
+
+/* Readable social text beside each shop name, separate from purchase and favorites. */
+.farm-card-identity { min-width: 0; flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .5rem; }
+.farm-card-identity h3 { margin: 0; line-height: 1.4; }
+.farm-card-title .farm-social-link, .farm-social-empty { display: inline-flex; align-items: center; min-height: 28px; font-size: .8125rem; line-height: 1.2; white-space: nowrap; }
+.farm-card-title .farm-social-link { color: #66543a; text-decoration: underline; text-underline-offset: .17em; padding: 0 .16rem; }
+.farm-card-title .farm-social-link:hover, .farm-card-title .farm-social-link:focus-visible { color: #3c2f1b; }
+.farm-social-empty { color: #6e665b; }
