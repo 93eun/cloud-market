@@ -96,17 +96,26 @@
           {
             "name": "雪梨",
             "farmQuery": "雪梨",
-            "note": "台中偏貴、高雄微漲，先比市場價格"
+            "note": "台中偏貴、高雄微漲，先比市場價格",
+            "quoteCodes": [
+              "OW"
+            ]
           },
           {
             "name": "網紋洋香瓜－綠肉",
             "farmQuery": "洋香瓜",
-            "note": "台中微漲，先比市場價格"
+            "note": "台中微漲，先比市場價格",
+            "quoteCodes": [
+              "W2"
+            ]
           },
           {
             "name": "洋香瓜－光面綠肉",
             "farmQuery": "洋香瓜",
-            "note": "原文特別推薦"
+            "note": "原文特別推薦",
+            "quoteCodes": [
+              "W6"
+            ]
           }
         ]
       },
@@ -114,15 +123,24 @@
         "items": [
           {
             "name": "椪柑",
-            "farmQuery": "椪柑"
+            "farmQuery": "椪柑",
+            "quoteCodes": [
+              "C1"
+            ]
           },
           {
             "name": "柳橙",
-            "farmQuery": "柳橙"
+            "farmQuery": "柳橙",
+            "quoteCodes": [
+              "E1"
+            ]
           },
           {
             "name": "甜柿",
-            "farmQuery": "甜柿"
+            "farmQuery": "甜柿",
+            "quoteCodes": [
+              "Z4"
+            ]
           }
         ]
       },
