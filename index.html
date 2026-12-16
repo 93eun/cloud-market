@@ -20,6 +20,19 @@
 <link rel="stylesheet" href="market.css?v=30">
 <script defer src="market.js?v=37"></script>
 <link rel="stylesheet" href="shopping-guide.css?v=2">
+<style>
+.coffee-support { margin: 0 0 1rem; border: 1px solid #d4c2a6; border-radius: .9rem; background: #fff9ee; color: #443729; }
+.coffee-support summary { padding: .7rem 1rem; cursor: pointer; font-weight: 700; min-height: 44px; }
+.coffee-support summary span { margin-inline: .15rem .3rem; }
+.coffee-support summary:focus-visible { outline: 2px solid #74532e; outline-offset: 2px; border-radius: .8rem; }
+.coffee-support-body { border-top: 1px solid #e7d8c2; padding: .85rem 1rem 1rem; }
+.coffee-support-body p { margin: 0 0 .65rem; }
+.coffee-support-body dl { display: flex; flex-wrap: wrap; gap: .65rem 1.7rem; margin: 0 0 .7rem; }
+.coffee-support-body dt { font-size: .82rem; color: #6a5640; }
+.coffee-support-body dd { margin: 0; font-weight: 700; }
+.coffee-support-note { color: #615143; font-size: .9rem; }
+.coffee-support-body .coffee-support-status { display: inline-block; color: #634c33; background: #f3e6d1; border-radius: .45rem; padding: .2rem .55rem; font-size: .85rem; margin: 0; }
+</style>
 </head>
 <body>
 <aside class="safety-banner" aria-label="防詐提醒">
@@ -126,17 +139,29 @@
   </section>
 </main>
 <footer>
-  <template id="guide-support-template">
-    <aside class="guide-support" aria-label="支持雲端市場維護">
-      <div><strong>支持雲端市場</strong><p>雲端市場免費使用。如果店家名錄有幫到你，也歡迎自願支持網站維護。</p></div>
-      <button class="guide-action guide-solid" type="button" disabled>支持本站維護</button>
-    </aside>
-  </template>
+  <details class="coffee-support" id="support">
+    <summary><span aria-hidden="true">☕</span> 請我喝杯咖啡</summary>
+    <div class="coffee-support-body">
+      <p>如果雲端市場有幫到你，歡迎請我喝杯咖啡，支持我繼續整理店家和維護網站。</p>
+      <dl><div><dt>小農名錄與行情</dt><dd>免費使用</dd></div><div><dt>預計支持方式</dt><dd>自願、單次，金額自填</dd></div></dl>
+      <p class="coffee-support-note">不支持也能使用全部功能，支持不附商品或額外回饋。</p>
+      <p class="coffee-support-status">目前尚未開放收款</p>
+    </div>
+  </details>
+  <script>
+    (() => {
+      const showSupport = () => {
+        if (location.hash === '#support') document.getElementById('support').open = true;
+      };
+      showSupport();
+      addEventListener('hashchange', showSupport);
+    })();
+  </script>
 
   <section class="disclaimer" id="disclaimer" aria-labelledby="disclaimer-title">
     <h2 id="disclaimer-title">關於本站與免責聲明</h2>
     <p>雲端市場由 <a href="https://www.threads.com/@_93.eun">Threads @_93.eun</a> 個人整理，僅供個人選購參考。<br>
-      本站不接受訂單、不代收款項，也不要求填寫姓名、電話、地址或付款資料。</p>
+      本站不接受店家商品訂單、不代收店家貨款，也不要求填寫姓名、電話、地址或付款資料。</p>
     <p>下單前請自行向店家確認商品、價格、付款、配送與退換貨條件。<br>
       買賣由買家與店家自行成立，整理者不參與交易。<br>
       在法律允許範圍內，整理者不對因使用本站資訊或與第三方交易所生的損失負賠償責任。<br>
