@@ -2,24 +2,26 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="依品項、店家名稱或生產地查找台灣水產店家與購買方式。">
 <meta name="theme-color" content="#f8f5ed">
 <title>找水產｜雲端市場</title>
 <link rel="stylesheet" href="market.css?v=30">
 <script defer src="market.js?v=37"></script>
+<link rel="stylesheet" href="market-ui.css?v=1">
 </head>
 <body data-directory="aquatic">
 <aside class="safety-banner" aria-label="防詐提醒">
   <p><strong>防詐提醒</strong>　下單前先確認店家身分和網址。 請勿提供驗證碼，也不要依指示操作 ATM 或匯款給不明帳戶。 遇到可疑情況，請撥 <a href="tel:165">165 反詐騙專線</a>。 <a class="disclaimer-link" href="#disclaimer">免責聲明</a></p>
 </aside>
-<header><nav aria-label="市場導覽"><a class="brand" href="index.html">雲端市場</a><div class="nav-links"><a href="index.html">首頁</a><a href="farms.html">找小農</a><a href="aquatic.html" aria-current="page">找水產</a><a href="meat.html">找肉品</a><a href="season.html?from=directory">當季與週報</a><a href="prices.html?from=directory">批發行情</a></div></nav><div class="intro"><h1>找水產</h1><p>找魚、蝦、貝類和水產料理包。供貨、配送與取貨方式請以店家公告為準。</p></div></header>
+<header><nav aria-label="市場導覽"><a class="brand" href="index.html">雲端市場</a><div class="nav-links"><a href="index.html" aria-label="首頁"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10l9-7 9 7v10h-7v-6h-4v6H3z"/></svg><span class="nav-full">首頁</span><span class="nav-short">首頁</span></a><a href="farms.html" aria-label="找小農"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 20c0-7 3-12 14-16 1 10-4 16-11 16M5 20l10-11"/></svg><span class="nav-full">找小農</span><span class="nav-short">小農</span></a><a href="aquatic.html" aria-current="page" aria-label="找水產"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12c5-6 10-6 15 0l3-4v8l-3-4c-5 6-10 6-15 0zM8 11h.01"/></svg><span class="nav-full">找水產</span><span class="nav-short">水產</span></a><a href="meat.html" aria-label="找肉品"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5c3-3 7-1 8 2 2 4-1 8-5 9l-4 3a3 3 0 01-5-3l1-4c-2-4 1-8 5-7zM10 10c2-2 5-2 7 0"/></svg><span class="nav-full">找肉品</span><span class="nav-short">肉品</span></a><a href="season.html?from=directory" aria-label="當季與週報"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"/></svg><span class="nav-full">當季與週報</span><span class="nav-short">週報</span></a><a href="prices.html?from=directory" aria-label="批發行情"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V4M4 20h16M8 16l4-5 3 2 5-7"/></svg><span class="nav-full">批發行情</span><span class="nav-short">行情</span></a></div></nav><div class="intro"><h1>找水產</h1><p>找魚、蝦、貝類和水產料理包。供貨、配送與取貨方式請以店家公告為準。</p></div></header>
 <main>
 <section id="directory">
   <form class="filters" id="filters" tabindex="-1" role="search" aria-label="搜尋水產店家">
     <div><label for="search">品項、店家或產地</label><div class="search-row"><input id="search" type="search" placeholder="例如：白蝦、虱目魚、嘉義"><button id="clear" type="button">清除</button></div></div>
     <div><label for="category">販售類別</label><select id="category"><option value="">全部類別</option></select></div>
-    <div><label for="county">依生產地篩選</label><select id="county" name="county" aria-describedby="origin-help"><option value="">不限生產地</option></select><p id="origin-help" class="meta">這裡篩選的是食材生產地；配送與自取請看店家說明。</p></div>
+    <div><label for="county">依生產地篩選</label><select id="county" name="county" aria-describedby="origin-help"><option value="">不限生產地</option></select></div>
+    <p id="origin-help" class="meta">這裡篩選的是食材生產地；配送與自取請看店家說明。</p>
     <div class="online-filter"><label for="online"><input type="checkbox" id="online" name="online" value="1"> 只看有線上訂購或私訊詢購管道的店家</label></div>
     <div class="favorite-filters">
       <label for="favorite-farms"><input type="checkbox" id="favorite-farms"> 只看收藏<span id="favorite-count"></span></label>
